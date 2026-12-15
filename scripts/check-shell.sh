@@ -5,10 +5,8 @@ repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 work="$(mktemp -d "${TMPDIR:-/tmp}/pc1-shell-suite.XXXXXX")"
 trap 'rm -rf -- "$work"' EXIT
 if [[ -z "${GODOT_BIN:-}" ]]; then
-    argument() { tr -d '\r' < "$repo/os/Containerfile" | sed -n "s/^ARG $1=\"\([^\"]*\)\"$/\1/p"; }
-    version="$(argument GODOT_VERSION)"
-    release="$(argument GODOT_RELEASE)"
-    checksum="$(argument GODOT_EDITOR_SHA512)"
+    source "$repo/config/godot.env"
+    version="$GODOT_VERSION" release="$GODOT_RELEASE" checksum="$GODOT_EDITOR_SHA512"
     [[ -n "$version" && -n "$release" && ${#checksum} -eq 128 ]]
     archive="Godot_v${version}-${release}_linux.x86_64.zip"
     curl --fail --location --retry 3 \

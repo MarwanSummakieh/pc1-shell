@@ -32,7 +32,7 @@ System helpers publish status under `/run/marwanos`; most shell readers have
 `MARWANOS_SHELL_*` fixture overrides. Inspect the relevant reader for the exact
 format. Requests use a temporary file followed by rename so consumers never
 observe a partially written command. Persistent application data belongs in the
-player's home, independently of bootc deployments.
+player's home, independently of OS updates.
 
 Use `Launcher.launch(entry)` for external applications. Internal surfaces save
 focus before opening and restore it after closing. Hidden surfaces must not
@@ -42,24 +42,21 @@ ownership across Steam and games still require real-device validation.
 
 ## Build and verification
 
-The Containerfile imports and exports with the pinned editor/templates, embeds
-the PCK into one executable and checks a headless startup reaches the library.
-The icon font is an imported resource, so an import pass is required.
+Use the editor and templates pinned in `config/godot.env`. The export embeds the
+PCK into one executable. The icon font is an imported resource, so an import pass is required.
 
 ```bash
 godot --headless --path shell --import
 godot --headless --path shell --export-release Linux out/marwanos-shell.x86_64
-./scripts/xvfb-shell-verify.sh
+bash scripts/check-shell.sh
 ```
 
-The Xvfb harness uses a local runtime image and supports status fixtures. It
-does not prove physical controller ownership, GPU behavior, silent boot or
+The regression checks use status fixtures. They do not prove physical controller ownership, GPU behavior, silent boot or
 television readability. Verify those on the appliance. Never commit `.godot/`
 or exported binaries.
 
 The session supports a developer shell override under
 `/var/marwanos/dev-shell/marwanos-shell` when `/var/marwanos/devmode` exists.
-See [dev-setup.md](../docs/dev-setup.md) for deployment and recovery commands.
 
 ## Play history
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run with the same Godot editor version as os/Containerfile, on Linux.
+# Run with the same Godot editor version as config/godot.env, on Linux.
 set -euo pipefail
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 godot_bin="${GODOT_BIN:-godot}"
