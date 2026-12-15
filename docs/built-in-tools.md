@@ -101,7 +101,7 @@ the appliance's unprivileged player account.
 
 ## Building and checking
 
-`os/Containerfile` builds Mowser against Godot 4.7.1 and the checksum-pinned CEF
+The OS image build compiles Mowser against Godot 4.7.1 and the checksum-pinned CEF
 distribution, exports its shared library beside the shell, and installs the
 engine payload under `/usr/lib/marwanos/mowser`. The sandbox helper is installed
 root-owned with mode 4755. Godot bindings are pinned to a commit and generated
@@ -111,7 +111,7 @@ from the pinned editor's API.
 in a disposable fixture directory. `tests/browser_engine.gd` checks actual CEF
 page rendering, input, clicking and navigation with `tests/browser-fixture.html`
 on an X display. `scripts/build-tools-local.sh` can reuse a verified local
-CEF/SDK cache for bench builds; the Containerfile remains the clean build path.
+CEF/SDK cache for bench builds; the OS image build remains the clean path.
 `PC1_BROWSER_TEST_SCRIPT=browser_downloads.gd` exercises saved download bytes;
 `PC1_BROWSER_TEST_SCRIPT=browser_workflows.gd` checks real controller file
 selection and Chromium uploads, dialogs, select widgets, tabs, bookmarks,

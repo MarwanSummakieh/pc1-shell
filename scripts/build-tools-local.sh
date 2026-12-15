@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Fast local build using a previously verified CEF/SDK cache. The Containerfile
-# remains the clean build; this avoids downloading the same engine for bench work.
+# Fast local build using a previously verified CEF/SDK cache. The OS image
+# build remains the clean build; this avoids downloading the same engine for bench work.
 set -euo pipefail
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
