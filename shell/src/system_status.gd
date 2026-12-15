@@ -5,12 +5,12 @@ extends Node
 ##
 ## The shell is a renderer, and this file is that rule applied to system state:
 ## it opens no sockets, probes nothing, and runs nothing. System services write
-## small files and this autoload polls them -- marwanos-netcheck writes
-## /run/marwanos/network.state (`online`/`offline`) and network.info (one line
-## describing the link, e.g. `wifi HomeNet`), and marwanos-flatpak-install
-## writes /run/marwanos/install.<app-id>.state (`waiting-network`,
+## small files and this autoload polls them -- pc1-netcheck writes
+## /run/pc1/network.state (`online`/`offline`) and network.info (one line
+## describing the link, e.g. `wifi HomeNet`), and pc1-flatpak-install
+## writes /run/pc1/install.<app-id>.state (`waiting-network`,
 ## `no-network`, `downloading`, `no-space`, `failed`), replacing it with the
-## durable stamp /var/marwanos/installed.<app-id> on success. This seam reads
+## durable stamp /var/pc1/installed.<app-id> on success. This seam reads
 ## only Steam's pair, because Steam is the only app with a store page; every
 ## other app's install reaches the rail through installed.gd instead. The desk
 ## harness runs the shell
@@ -50,21 +50,21 @@ signal network_info_changed(info: String)
 ## every 15s, so polling faster would be reading the same word more often.
 const POLL_SECONDS := 2.0
 
-const NETWORK_STATE_FILE := "/run/marwanos/network.state"
-const NETWORK_INFO_FILE := "/run/marwanos/network.info"
+const NETWORK_STATE_FILE := "/run/pc1/network.state"
+const NETWORK_INFO_FILE := "/run/pc1/network.info"
 ## Steam's install, for the stores screen's page. Named by application id
-## because marwanos-flatpak-install is templated on that id and writes one pair
+## because pc1-flatpak-install is templated on that id and writes one pair
 ## of files per app -- Steam is simply the one this seam happens to care about,
 ## since it is the only app with a store page. The rail learns about every
 ## other app's install through the scanner instead (see installed.gd).
-const STEAM_STATE_FILE := "/run/marwanos/install.com.valvesoftware.Steam.state"
-const STEAM_STAMP_FILE := "/var/marwanos/installed.com.valvesoftware.Steam"
+const STEAM_STATE_FILE := "/run/pc1/install.com.valvesoftware.Steam.state"
+const STEAM_STAMP_FILE := "/var/pc1/installed.com.valvesoftware.Steam"
 
-## Desk-run lever, same shape as MARWANOS_SHELL_WINDOWED in kiosk.gd: a
+## Desk-run lever, same shape as PC1_SHELL_WINDOWED in kiosk.gd: a
 ## variable nothing on the appliance sets. When set, all three files are read
 ## from this directory instead (keeping their basenames), so a harness can
 ## write fixtures into a bind-mounted directory and watch the shell react.
-const STATUS_DIR_ENV := "MARWANOS_SHELL_STATUS_DIR"
+const STATUS_DIR_ENV := "PC1_SHELL_STATUS_DIR"
 
 var network: String = "unknown"
 var network_info: String = ""

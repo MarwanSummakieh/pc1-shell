@@ -13,7 +13,7 @@ const ACTIVE := ["queued", "downloading", "verifying", "installing", "removing"]
 var _confirmation: Control = null
 var _confirmation_focus: Control = null
 var _confirmation_from_surface := false
-var helper := "/usr/lib/marwanos/windows/manager.py"
+var helper := "/usr/lib/pc1/windows/manager.py"
 var local_jobs: Array = []
 var _local_signature := ""
 var _local_libraries: Array = []
@@ -34,11 +34,11 @@ var _pending_until := 0
 
 
 func _ready() -> void:
-	if not OS.get_environment("MARWANOS_WINDOWS_HELPER").is_empty():
-		helper = OS.get_environment("MARWANOS_WINDOWS_HELPER")
-	home = OS.get_environment("MARWANOS_WINDOWS_HOME")
+	if not OS.get_environment("PC1_WINDOWS_HELPER").is_empty():
+		helper = OS.get_environment("PC1_WINDOWS_HELPER")
+	home = OS.get_environment("PC1_WINDOWS_HOME")
 	if home.is_empty():
-		home = OS.get_environment("HOME").path_join(".local/share/marwanos/windows")
+		home = _pc1_data(OS.get_environment("HOME"), "windows", "windows")
 	var timer := Timer.new()
 	timer.wait_time = 0.5
 	timer.autostart = true
@@ -369,3 +369,12 @@ func library() -> Array:
 		if not found:
 			result.append(app)
 	return result
+
+
+## ~/.local/share/pc1/<name>, or the MarwanOS-era folder while only that exists.
+static func _pc1_data(home_dir: String, folder_name: String, legacy_name: String) -> String:
+	var pc1_dir := home_dir.path_join(".local/share/pc1").path_join(folder_name)
+	var legacy_dir := home_dir.path_join(".local/share/marwanos").path_join(legacy_name)
+	if DirAccess.dir_exists_absolute(legacy_dir) and not DirAccess.dir_exists_absolute(pc1_dir):
+		return legacy_dir
+	return pc1_dir

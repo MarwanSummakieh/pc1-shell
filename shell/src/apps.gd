@@ -5,7 +5,7 @@ extends Node
 ## removed.
 ##
 ## The wifi and update seams' shape, reused a third time: the shell writes a
-## one-line request file into a player-owned directory and marwanos-appctl
+## one-line request file into a player-owned directory and pc1-appctl
 ## (root) consumes it. The shell runs no flatpak, holds no privilege, and
 ## learns what happened from the installed seam next door -- a removed
 ## application simply stops appearing in apps.tsv within a poll.
@@ -19,7 +19,7 @@ extends Node
 ## THE REQUEST CARRIES AN ARGUMENT, which is what makes it different from the
 ## update seam's bare verbs, and the argument is checked on the ROOT side
 ## against a hand-written list of the applications this image ships. Nothing
-## here needs to trust the shell; see /usr/lib/marwanos/appctl.
+## here needs to trust the shell; see /usr/lib/pc1/appctl.
 ##
 ## Phase 1 deletes this file with the rest of them: marwand exposes install and
 ## uninstall over JSON-RPC and this becomes one call.
@@ -32,10 +32,10 @@ signal state_changed(state: String, app: String, detail: String)
 
 const POLL_SECONDS := 2.0
 
-const STATE_FILE := "/run/marwanos/apps.state"
-const REQUEST_FILE := "/run/marwanos/apps/request"
+const STATE_FILE := "/run/pc1/apps.state"
+const REQUEST_FILE := "/run/pc1/apps/request"
 
-const STATUS_DIR_ENV := "MARWANOS_SHELL_STATUS_DIR"
+const STATUS_DIR_ENV := "PC1_SHELL_STATUS_DIR"
 
 var state: String = "unknown"
 var app: String = ""

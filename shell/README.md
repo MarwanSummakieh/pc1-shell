@@ -1,6 +1,6 @@
 # PC1 shell
 
-The MarwanOS Godot project is the current PC1 interface. It renders a library,
+This Godot project is the current PC1 interface. It renders a library,
 settings and an application overlay at a 1920×1080 design height, expanding to
 the display aspect ratio. Every supported interaction must work with a controller.
 
@@ -19,7 +19,7 @@ the display aspect ratio. Every supported interaction must work with a controlle
 - `assets/phosphor/`: bundled icon font, license and provenance.
 
 Files and Browser are built-in surfaces reached from the top bar. Files uses
-Godot's filesystem APIs; Browser uses the Mowser GDExtension and pinned CEF
+Godot's filesystem APIs; Browser uses the browser-engine GDExtension and pinned CEF
 payload. Both keep navigation and text entry inside the shell. See
 [built-in tools](../docs/built-in-tools.md) for controls and limitations.
 The Windows installation surface is described in [the installation contract](../docs/windows-installation.md).
@@ -28,8 +28,8 @@ microphone and application volume controls. See [audio manager](../docs/audio-ma
 
 ## Runtime contracts
 
-System helpers publish status under `/run/marwanos`; most shell readers have
-`MARWANOS_SHELL_*` fixture overrides. Inspect the relevant reader for the exact
+System helpers publish status under `/run/pc1`; most shell readers have
+`PC1_SHELL_*` fixture overrides. Inspect the relevant reader for the exact
 format. Requests use a temporary file followed by rename so consumers never
 observe a partially written command. Persistent application data belongs in the
 player's home, independently of OS updates.
@@ -47,7 +47,7 @@ PCK into one executable. The icon font is an imported resource, so an import pas
 
 ```bash
 godot --headless --path shell --import
-godot --headless --path shell --export-release Linux out/marwanos-shell.x86_64
+godot --headless --path shell --export-release Linux out/pc1-shell.x86_64
 bash scripts/check-shell.sh
 ```
 
@@ -56,7 +56,7 @@ television readability. Verify those on the appliance. Never commit `.godot/`
 or exported binaries.
 
 The session supports a developer shell override under
-`/var/marwanos/dev-shell/marwanos-shell` when `/var/marwanos/devmode` exists.
+`/var/pc1/dev-shell/pc1-shell` when `/var/pc1/devmode` exists.
 
 ## Play history
 
@@ -67,7 +67,7 @@ only action. `PlayHistory.stats(installation_id)` also exposes the persisted
 session records. IDs identify installations, so reinstalling under a different
 ID begins a separate history even when the Steam metadata ID is the same.
 
-History lives at `~/.local/share/marwanos/play-history/state.json` in the player's
+History lives at `~/.local/share/pc1/play-history/state.json` in the player's
 home, with an independently atomic backup. The observer checks compositor focus
 once per second. It starts only after a real launch is confirmed on screen and
 the entry is a game: confirmed Steam Store game metadata, an explicit `kind:
@@ -87,4 +87,4 @@ observer, are discarded. Ordinary exit closes the session. Checkpoints occur
 every fifteen counted seconds and at transitions; shell crash or reboot closes
 unfinished sessions at the last checkpoint on recovery, never extrapolating
 downtime. This can conservatively lose up to fifteen seconds on abrupt failure.
-`MARWANOS_HISTORY_HOME` selects an isolated directory for regression tests.
+`PC1_HISTORY_HOME` selects an isolated directory for regression tests.

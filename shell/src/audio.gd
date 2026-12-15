@@ -21,9 +21,9 @@ var _local_error := false
 
 
 func _ready() -> void:
-	var fixture := OS.get_environment("MARWANOS_SHELL_STATUS_DIR")
+	var fixture := OS.get_environment("PC1_SHELL_STATUS_DIR")
 	var runtime := OS.get_environment("XDG_RUNTIME_DIR")
-	_folder = fixture.path_join("audio") if not fixture.is_empty() else runtime.path_join("marwanos/audio")
+	_folder = fixture.path_join("audio") if not fixture.is_empty() else runtime.path_join("pc1/audio")
 	var timer := Timer.new()
 	timer.wait_time = 0.25
 	timer.autostart = true

@@ -101,9 +101,9 @@ the appliance's unprivileged player account.
 
 ## Building and checking
 
-The OS image build compiles Mowser against Godot 4.7.1 and the checksum-pinned CEF
+The OS image build compiles the browser engine against Godot 4.7.1 and the checksum-pinned CEF
 distribution, exports its shared library beside the shell, and installs the
-engine payload under `/usr/lib/marwanos/mowser`. The sandbox helper is installed
+engine payload under `/usr/lib/pc1/browser-engine`. The sandbox helper is installed
 root-owned with mode 4755. Godot bindings are pinned to a commit and generated
 from the pinned editor's API.
 
@@ -122,8 +122,8 @@ normal certificate validation; it requires internet connectivity.
 
 ## Bench validation — 2026-09-05
 
-Activated on PC1 through `/var/marwanos/dev-shell/marwanos-shell`, using the
-bundle in `/var/marwanos/dev-shell/pc1-tools-20260905`. The installed bootc image
+Activated on PC1 through `/var/pc1/dev-shell/pc1-shell`, using the
+bundle in `/var/pc1/dev-shell/pc1-tools-20260905`. The installed bootc image
 remains unchanged. The developer-mode flag enables the override on subsequent
 shell starts and reboots.
 
@@ -143,8 +143,8 @@ created the developer-mode flag, so that flag can also be removed on rollback.
 
 ### Compact keyboard update — 2026-09-05
 
-The active override now points to `/var/marwanos/dev-shell/pc1-keyboard-20260905`.
-The previous tools bundle and `marwanos-shell.before-keyboard-20260905` wrapper
+The active override now points to `/var/pc1/dev-shell/pc1-keyboard-20260905`.
+The previous tools bundle and `pc1-shell.before-keyboard-20260905` wrapper
 are retained for rollback. The staged `keyboard.sha256` covers the new shell,
 extension and renderer helper. `scripts/install-keyboard-bench.sh` verifies
 checksums and performs a player-account startup check before switching wrappers.

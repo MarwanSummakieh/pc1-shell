@@ -12,7 +12,7 @@ extends Control
 ##
 ## THE RAIL IS BACK, FED DIFFERENTLY. The old one read a catalogue that knew
 ## about Steam and nothing else. This one reads the same seam it always did --
-## appscan writes /run/marwanos/apps.tsv, installed.gd polls it -- but with more
+## appscan writes /run/pc1/apps.tsv, installed.gd polls it -- but with more
 ## scanners behind it: Steam's own manifests, umu for standalone Windows games,
 ## the store CLIs, a ROM scan. NOTHING IN THIS FILE KNOWS WHICH SOURCE AN ENTRY
 ## CAME FROM, which is the entire point of putting the seam there. Only card.gd
@@ -137,7 +137,7 @@ var _windows_feedback := ""
 
 func _ready() -> void:
 	# The error mode branches before anything else in this file runs, and that
-	# ordering is the whole point rather than a style choice. marwanos-session
+	# ordering is the whole point rather than a style choice. pc1-session
 	# starts this binary in error mode precisely because the normal path crashed
 	# five times in sixty seconds -- so the frame it draws must not touch the
 	# catalogue, the cards, the launcher or the rail, any one of which could be
@@ -1317,7 +1317,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	# The home rail is the root of the shell, so there is nowhere to back out to
 	# and nothing here quits. Exiting would be a client exit as far as
-	# marwanos-session is concerned: the supervision loop would count it as a
+	# pc1-session is concerned: the supervision loop would count it as a
 	# crash, restart it, and five of those inside sixty seconds would trip the
 	# guard and draw the error screen. B is inert here on purpose.
 	ShellLog.info("back pressed at the home rail; nothing above this")

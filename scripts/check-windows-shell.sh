@@ -9,11 +9,11 @@ trap 'rm -rf -- "$work"' EXIT
 cp -a "$repo_root/shell" "$work/shell"
 rm -rf -- "$work/shell/.godot"
 # These checks exercise installer UI without the separately built CEF engine.
-if [ ! -s "$work/shell/bin/libmowser.so" ]; then
-    rm -f -- "$work/shell/bin/mowser.gdextension"
+if [ ! -s "$work/shell/bin/libbrowser_engine.so" ]; then
+    rm -f -- "$work/shell/bin/browser-engine.gdextension"
 fi
-export MARWANOS_WINDOWS_HOME="$work/state"
-export MARWANOS_SHELL_WINDOWED=1
+export PC1_WINDOWS_HOME="$work/state"
+export PC1_SHELL_WINDOWED=1
 "$godot_bin" --headless --path "$work/shell" --import > "$work/import.log" 2>&1
 "$godot_bin" --headless --path "$work/shell" \
     --script "$repo_root/tests/windows_shell.gd" --audio-driver Dummy > "$work/check.log" 2>&1 \

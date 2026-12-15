@@ -17,9 +17,9 @@ var _save_failed := false
 
 
 func _ready() -> void:
-	_folder = OS.get_environment("MARWANOS_HISTORY_HOME")
+	_folder = OS.get_environment("PC1_HISTORY_HOME")
 	if _folder.is_empty():
-		_folder = OS.get_environment("HOME").path_join(".local/share/marwanos/play-history")
+		_folder = _pc1_data(OS.get_environment("HOME"), "play-history", "play-history")
 	reload()
 
 
@@ -215,3 +215,12 @@ func _save_error() -> bool:
 		ShellLog.warn("Play history could not be saved; check free space and player home permissions.")
 	_save_failed = true
 	return false
+
+
+## ~/.local/share/pc1/<name>, or the MarwanOS-era folder while only that exists.
+static func _pc1_data(home_dir: String, folder_name: String, legacy_name: String) -> String:
+	var pc1_dir := home_dir.path_join(".local/share/pc1").path_join(folder_name)
+	var legacy_dir := home_dir.path_join(".local/share/marwanos").path_join(legacy_name)
+	if DirAccess.dir_exists_absolute(legacy_dir) and not DirAccess.dir_exists_absolute(pc1_dir):
+		return legacy_dir
+	return pc1_dir

@@ -1,4 +1,4 @@
-// mowser-helper -- every Chromium process that is not the browser process.
+// browser-engine-helper -- every Chromium process that is not the browser process.
 //
 // THIS FILE IS SHORT AND IT IS NOT OPTIONAL. Chromium is multi-process: the
 // renderer that runs a page's JavaScript, the GPU process, and the utility
@@ -30,7 +30,7 @@ public:
         CefRefPtr<CefV8Value> &result, CefString &) override {
         if (args.size() != 3) return false;
         auto frame = CefV8Context::GetCurrentContext()->GetFrame();
-        auto message = CefProcessMessage::Create("mowser.file_input");
+        auto message = CefProcessMessage::Create("browser-engine.file_input");
         auto values = message->GetArgumentList();
         values->SetString(0, args[0]->GetStringValue());
         values->SetString(1, args[1]->GetStringValue());
@@ -50,14 +50,14 @@ public:
     CefRefPtr<CefRenderProcessHandler> GetRenderProcessHandler() override { return this; }
     void OnContextCreated(CefRefPtr<CefBrowser>, CefRefPtr<CefFrame>,
         CefRefPtr<CefV8Context> context) override {
-        context->GetGlobal()->SetValue("__mowserUpload", CefV8Value::CreateFunction("upload", new UploadHandler()), V8_PROPERTY_ATTRIBUTE_NONE);
+        context->GetGlobal()->SetValue("__browserEngineUpload", CefV8Value::CreateFunction("upload", new UploadHandler()), V8_PROPERTY_ATTRIBUTE_NONE);
         CefRefPtr<CefV8Value> result;
         CefRefPtr<CefV8Exception> exception;
         // Keep the native bridge in a closure. The page never receives file
         // paths; Chromium sets input.files only after the controller picker.
         context->Eval(R"JS((() => {
-            const choose = window.__mowserUpload;
-            delete window.__mowserUpload;
+            const choose = window.__browserEngineUpload;
+            delete window.__browserEngineUpload;
             // Native File System Access pickers have no controller surface.
             // Feature detection should fall back to the supported file input.
             for (const name of ['showOpenFilePicker', 'showSaveFilePicker', 'showDirectoryPicker']) {
@@ -69,20 +69,20 @@ public:
                 event.preventDefault();
                 if (input.disabled || !(event.isTrusted || navigator.userActivation.isActive)) return;
                 const token = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16)).join('');
-                input.setAttribute('data-mowser-upload', token);
+                input.setAttribute('data-browser-engine-upload', token);
                 choose(token, input.accept, input.multiple);
             }, true);
             const show = HTMLInputElement.prototype.showPicker;
             HTMLInputElement.prototype.showPicker = function() {
                 if (this.type === 'file') this.click(); else show.call(this);
             };
-        })())JS", "mowser://upload", 0, result, exception);
+        })())JS", "browser-engine://upload", 0, result, exception);
     }
     void OnFocusedNodeChanged(CefRefPtr<CefBrowser> browser,
                               CefRefPtr<CefFrame> frame,
                               CefRefPtr<CefDOMNode> node) override {
         if (!frame) return;
-        auto message = CefProcessMessage::Create("mowser.keyboard_context");
+        auto message = CefProcessMessage::Create("browser-engine.keyboard_context");
         auto args = message->GetArgumentList();
         const bool editable = node && node->IsElement() && node->IsEditable() &&
             !node->HasElementAttribute("readonly") && !node->HasElementAttribute("disabled");

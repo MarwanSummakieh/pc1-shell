@@ -3,7 +3,7 @@ extends RefCounted
 ## The frame the appliance shows when the shell has crashed too many times to
 ## keep restarting it.
 ##
-## WHAT IT REPLACES. marwanos-session's supervision loop gives the client five
+## WHAT IT REPLACES. pc1-session's supervision loop gives the client five
 ## crashes inside sixty seconds and then stops respawning it. Until now that left
 ## the compositor up with nothing drawn: a black TV, indefinitely, on a machine
 ## that by design has no console, no getty and no visible text of any kind. Every
@@ -32,10 +32,10 @@ extends RefCounted
 
 const TvTheme = preload("res://src/tv_theme.gd")
 
-## Read by shell_root.gd. Set by marwanos-session, and by nothing else -- the
-## same shape as MARWANOS_SHELL_WINDOWED in kiosk.gd: a variable that exists only
+## Read by shell_root.gd. Set by pc1-session, and by nothing else -- the
+## same shape as PC1_SHELL_WINDOWED in kiosk.gd: a variable that exists only
 ## because something deliberately set it, not a state a machine can drift into.
-const ERROR_ENV := "MARWANOS_SHELL_ERROR_SCREEN"
+const ERROR_ENV := "PC1_SHELL_ERROR_SCREEN"
 
 
 static func requested() -> bool:
@@ -79,7 +79,7 @@ static func build() -> Control:
 	# The wordmark stays, and it is doing work. A screen with the product's name
 	# on it reads as the product having a bad day; a bare sentence on black reads
 	# as the television being broken, which sends the person to the wrong device.
-	column.add_child(_label("MarwanOS", TvTheme.SIZE_WORDMARK, TvTheme.TEXT_SECONDARY))
+	column.add_child(_label("PC1", TvTheme.SIZE_WORDMARK, TvTheme.TEXT_SECONDARY))
 
 	column.add_child(_label(
 		"Something went wrong",
@@ -101,7 +101,7 @@ static func build() -> Control:
 	# For whoever opens it later rather than for the couch. Supplemental size and
 	# secondary colour put it below the instruction in the reading order.
 	column.add_child(_label(
-		"If this keeps happening:  journalctl -b -t marwanos-session",
+		"If this keeps happening:  journalctl -b -t pc1-session",
 		TvTheme.SIZE_SUPPLEMENTAL, TvTheme.TEXT_SECONDARY))
 
 	return root

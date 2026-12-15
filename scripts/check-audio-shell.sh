@@ -5,12 +5,12 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/pc1-audio-check.XXXXXX")"
 trap 'rm -rf -- "$work"' EXIT
 cp -a "$repo/shell" "$work/shell"
 rm -rf -- "$work/shell/.godot"
-rm -f -- "$work/shell/bin/mowser.gdextension"
+rm -f -- "$work/shell/bin/browser-engine.gdextension"
 export XDG_DATA_HOME="$work/data" XDG_CONFIG_HOME="$work/config" XDG_CACHE_HOME="$work/cache"
-export MARWANOS_SHELL_WINDOWED=1
+export PC1_SHELL_WINDOWED=1
 "${GODOT_BIN:-godot}" --headless --path "$work/shell" --import > "$work/import.log" 2>&1
 runtime_args=(--headless)
-if [[ "${MARWANOS_AUDIO_PREVIEW:-0}" == 1 ]]; then
+if [[ "${PC1_AUDIO_PREVIEW:-0}" == 1 ]]; then
     runtime_args=(--rendering-method gl_compatibility)
 fi
 "${GODOT_BIN:-godot}" "${runtime_args[@]}" --path "$work/shell" --script "$repo/tests/audio_shell.gd" \

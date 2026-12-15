@@ -7,7 +7,7 @@ as a CEF GDExtension.
 ## What it is
 
 PC1 is a controller-only console OS (see
-[MarwanOS](https://github.com/MarwanSummakieh/MarwanOS)). This repository is the
+[pc1-os](https://github.com/MarwanSummakieh/pc1-os)). This repository is the
 full-screen shell that runs in its session: everything the player sees, from the
 library to Wi-Fi settings, works with a gamepad alone. System work is done by
 Linux helpers and by the backend components
@@ -16,7 +16,7 @@ Linux helpers and by the backend components
 [pc1-services](https://github.com/MarwanSummakieh/pc1-services)); the shell sends
 them requests and renders their state.
 
-MarwanOS carries a pinned copy of these files at the same paths, recorded in its
+pc1-os carries a pinned copy of these files at the same paths, recorded in its
 `pc1-components.json`, and exports the shell during the image build.
 
 ## Features
@@ -25,7 +25,7 @@ MarwanOS carries a pinned copy of these files at the same paths, recorded in its
   in-application overlay (Home menu) and launch/resume/close lifecycle.
 - Files: browse, search, split view, previews, copy/move with cancel, rename,
   trash and restore.
-- Browser (Mowser): embedded Chromium with tabs, history, bookmarks, downloads,
+- Browser: embedded Chromium with tabs, history, bookmarks, downloads,
   file uploads and web dialogs, all controller-driven.
 - Compact, movable on-screen keyboard.
 - Settings for Wi-Fi, audio, display, updates, power and system info.
@@ -36,7 +36,7 @@ Controls and limits of Files and Browser are in
 
 ## Tech stack
 
-Godot 4.7.1 (GDScript), C++ GDExtension on CEF and godot-cpp (`mowser/`),
+Godot 4.7.1 (GDScript), C++ GDExtension on CEF and godot-cpp (`browser-engine/`),
 Bash test harnesses, Phosphor icon font.
 
 ## Project layout
@@ -44,7 +44,7 @@ Bash test harnesses, Phosphor icon font.
 | Path | Purpose |
 |---|---|
 | `shell/` | The Godot project (`project.godot`, `scenes/`, `src/`); see [shell/README.md](shell/README.md) |
-| `mowser/` | Browser GDExtension and CEF helper, built with `make` inside the image build |
+| `browser-engine/` | Browser GDExtension and CEF helper, built with `make` inside the image build |
 | `tests/` | Headless Godot test scenes and browser fixtures |
 | `scripts/` | Test runners (`check-*.sh`), Xvfb/WSL harnesses and dated bench deploy scripts |
 | `config/godot.env` | Pinned Godot version and editor checksum |
@@ -60,13 +60,13 @@ GODOT_BIN=/path/to/godot bash scripts/check-shell.sh
 The CI (`.github/workflows/checks.yml`) downloads the editor pinned in
 `config/godot.env`, verifies its SHA-512 and runs the same script on Ubuntu. The
 headless suites run without the Chromium extension; building and testing the real
-browser needs the pinned CEF and godot-cpp inputs from the MarwanOS image build.
+browser needs the pinned CEF and godot-cpp inputs from the PC1 image build.
 
 ## Status
 
 Part of the [PC1 project](https://github.com/users/MarwanSummakieh/projects/3).
-Split out of MarwanOS on 2026-10-06; the exported implementation includes the
-2026-10-05 work from MarwanOS commit `a634e6ce3001f197524daa8cf357b160383890db`.
+Split out of pc1-os on 2026-10-06; the exported implementation includes the
+2026-10-05 work from pc1-os commit `a634e6ce3001f197524daa8cf357b160383890db`.
 Verified in VMs and under Xvfb; physical controller, GPU and TV acceptance is still
 pending.
 

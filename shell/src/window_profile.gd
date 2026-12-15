@@ -13,15 +13,15 @@ extends Node
 ##
 ## Two seams rather than one list of twenty-five combinations, because the two
 ## axes test different halves of the stack and a switch that moved both would
-## stop being an answer to either. See /usr/lib/marwanos/window/profile.
+## stop being an answer to either. See /usr/lib/pc1/window/profile.
 ##
 ## THIS FILE READS TWO DIFFERENT FACTS AND KEEPS THEM APART, which is the one
 ## thing it does that display.gd does not have to:
 ##
-##   chosen    what /var/marwanos/window.profile says, via the state file --
+##   chosen    what /var/pc1/window.profile says, via the state file --
 ##             the profile the NEXT session will start with. What the settings
 ##             row draws.
-##   active    MARWANOS_WINDOW_PROFILE, exported by the running session -- what
+##   active    PC1_WINDOW_PROFILE, exported by the running session -- what
 ##             the compositor on screen right now was actually started with.
 ##             What yields_screen() answers from.
 ##
@@ -45,19 +45,19 @@ signal state_changed(state: String, profile: String)
 
 const POLL_SECONDS := 2.0
 
-const STATE_FILE := "/run/marwanos/window.state"
-const REQUEST_FILE := "/run/marwanos/window/request"
+const STATE_FILE := "/run/pc1/window.state"
+const REQUEST_FILE := "/run/pc1/window/request"
 
-const STATUS_DIR_ENV := "MARWANOS_SHELL_STATUS_DIR"
+const STATUS_DIR_ENV := "PC1_SHELL_STATUS_DIR"
 
-## What the RUNNING session started gamescope with. Set by marwanos-session; a
+## What the RUNNING session started gamescope with. Set by pc1-session; a
 ## desk run has no session and therefore no variable, which reads as PLAIN --
 ## the right answer, because a desk run has no gamescope to coordinate with
 ## either.
-const ACTIVE_ENV := "MARWANOS_WINDOW_PROFILE"
+const ACTIVE_ENV := "PC1_WINDOW_PROFILE"
 
-## In cycle order, and it is the same order as WINDOW_LIST in marwanos-session
-## and PROFILES in /usr/lib/marwanos/window/profile. All three copies exist so
+## In cycle order, and it is the same order as WINDOW_LIST in pc1-session
+## and PROFILES in /usr/lib/pc1/window/profile. All three copies exist so
 ## that no one of them has to start before the others can work; the Containerfile
 ## greps the two shell-script copies against each other at build time, and this
 ## one is checked by the root side at runtime -- a word this list invented would
@@ -94,7 +94,7 @@ const LABELS := {
 	"plain": "Warm Steam on boot",
 }
 
-## Matches WINDOW_DEFAULT in marwanos-session and DEFAULT in the root service.
+## Matches WINDOW_DEFAULT in pc1-session and DEFAULT in the root service.
 ## `no-bg-steam` since 2026-08-12: the owner ordered Valve's client out of the
 ## boot path -- this appliance draws its own Steam client, and a warm signed-out
 ## Valve client puts its login window on the television. `plain` (a warm client

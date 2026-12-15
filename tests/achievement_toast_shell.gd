@@ -45,7 +45,7 @@ func check_suppressed(window: Window, stage: String) -> void:
 	OS.execute("xprop", ["-id", str(xid), "-notype", "_NET_WM_WINDOW_OPACITY"], output, true)
 	check(not output.is_empty() and str(output[0]).get_slice("=", 1).strip_edges() == "0", stage + " excludes retired surface from gamescope external selection immediately")
 	output.clear()
-	OS.execute("xdotool", ["search", "--onlyvisible", "--name", "^MarwanOS achievement notification$"], output, true)
+	OS.execute("xdotool", ["search", "--onlyvisible", "--name", "^PC1 achievement notification$"], output, true)
 	check(not "\n".join(output).split("\n").has(str(xid)), stage + " synchronously unmaps only retired native XID")
 	check(overlay_property(window) == "1", stage + " keeps external tag until destruction")
 
@@ -203,7 +203,7 @@ func _run() -> void:
 		check(game_clicks.has(MOUSE_BUTTON_LEFT), "real native mouse click passes through toast to underlying game")
 		var image := toast.get_texture().get_image()
 		check(image != null and image.get_pixel(0, 0).a == 0, "rendered toast viewport is actually transparent outside panel")
-		var capture := OS.get_environment("MARWANOS_TOAST_CAPTURE_DIR")
+		var capture := OS.get_environment("PC1_TOAST_CAPTURE_DIR")
 		if not capture.is_empty() and image != null:
 			image.save_png(capture.path_join("achievement-toast-%dx%d.png" % [toast.size.x, toast.size.y]))
 		check(toast._panel.size.y > 0 and toast._heading.size.y > 0 and toast._body.size.y > 0, "toast heading/body render with positive visible height")

@@ -7,11 +7,11 @@
 // its own reference to the client and keeps calling it while a browser closes,
 // which on this appliance happens when somebody backs out of a page -- so a
 // client holding a Godot node pointer would call into a freed node during
-// teardown. The view detaches itself first (see MowserView::_exit_tree), and
+// teardown. The view detaches itself first (see BrowserEngineView::_exit_tree), and
 // every callback below is null-guarded on that pointer. This is the same rule
 // the launch seam already follows for a process that outlives its splash.
 
-#include "mowser.h"
+#include "browser_engine.h"
 #include "include/cef_download_handler.h"
 #include "include/cef_dialog_handler.h"
 #include "include/cef_jsdialog_handler.h"
@@ -20,7 +20,7 @@
 #include "include/cef_devtools_message_observer.h"
 #include <map>
 
-namespace mowser {
+namespace browser_engine {
 
 // What a view exposes to the engine. Deliberately narrow: pixels in, four
 // facts out. Anything richer belongs in the shell, in GDScript, where the rest
@@ -205,4 +205,4 @@ private:
     DISALLOW_COPY_AND_ASSIGN(Client);
 };
 
-}  // namespace mowser
+}  // namespace browser_engine

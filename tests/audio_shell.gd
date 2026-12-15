@@ -135,8 +135,8 @@ func _run() -> void:
 	write_state()
 	check(_audio.available, "audio service recovery")
 	check(_audio.error.is_empty(), "recovered service clears unavailable error")
-	if OS.get_environment("MARWANOS_AUDIO_PREVIEW") == "1":
-		var preview_width := int(OS.get_environment("MARWANOS_AUDIO_PREVIEW_WIDTH"))
+	if OS.get_environment("PC1_AUDIO_PREVIEW") == "1":
+		var preview_width := int(OS.get_environment("PC1_AUDIO_PREVIEW_WIDTH"))
 		if preview_width > 0:
 			root.size = Vector2i(preview_width, 900)
 		_state.streams = [{"id": "7", "serial": "22", "label": "Steam game", "volume": 70, "muted": false},
@@ -145,7 +145,7 @@ func _run() -> void:
 		var preview: Control = load("res://src/audio_screen.gd").new()
 		root.add_child(preview)
 		await create_timer(2).timeout
-		var preview_path := OS.get_environment("MARWANOS_AUDIO_PREVIEW_PATH")
+		var preview_path := OS.get_environment("PC1_AUDIO_PREVIEW_PATH")
 		root.get_texture().get_image().save_png(preview_path.get_basename() + "-outputs.png")
 		preview._controls["stream:8"].grab_focus()
 		await create_timer(0.3).timeout
