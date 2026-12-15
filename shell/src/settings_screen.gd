@@ -160,7 +160,7 @@ func _ready() -> void:
 	# one -- is on the Display row above.
 	#
 	# The profile MECHANISM survives untouched in the session and in
-	# /usr/lib/marwanos/window/profile: it still assembles gamescope's argv, and
+	# /usr/lib/pc1/window/profile: it still assembles gamescope's argv, and
 	# the default is no-bg-steam. What is gone is the invitation to change it
 	# from the couch. Bringing the row back is one block here.
 

@@ -4,8 +4,8 @@ extends Control
 ##
 ## Everything on this screen except the page itself is drawn here, in this
 ## project's theme, by this project's code: the cursor, the status line, the
-## hint row, the error sentence. The page is a MowserView, which is Chromium's
-## engine rendering off-screen into a texture (see mowser/src/mowser.h). That
+## hint row, the error sentence. The page is a BrowserEngineView, which is Chromium's
+## engine rendering off-screen into a texture (see browser-engine/src/browser_engine.h). That
 ## division is the whole point of the owner's ask -- "my own custom made
 ## chromium that is only the engine inside my launcher" -- and it is why there
 ## is no address bar here unless this file draws one, no tab strip unless this
@@ -356,17 +356,17 @@ func _on_script_dialog(request: Dictionary, view: Control) -> void:
 
 ## The engine, or the honest sentence when there is none.
 ##
-## MowserView is a GDExtension class, so a build whose image is missing
-## libmowser.so does not merely fail to browse -- the class does not exist and
+## BrowserEngineView is a GDExtension class, so a build whose image is missing
+## libbrowser_engine.so does not merely fail to browse -- the class does not exist and
 ## naming it is a script error. That is checked rather than assumed: the shell
 ## must still come up on a machine whose browser payload did not land, exactly
 ## as it comes up with no network and no Steam.
 func _build_view() -> Control:
-	if not ClassDB.class_exists("MowserView"):
-		ShellLog.error("MowserView is not registered -- the browser engine is not in this image")
+	if not ClassDB.class_exists("BrowserEngineView"):
+		ShellLog.error("BrowserEngineView is not registered -- the browser engine is not in this image")
 		return _build_engine_missing("the browser is not installed in this image")
 
-	var view: Control = ClassDB.instantiate("MowserView")
+	var view: Control = ClassDB.instantiate("BrowserEngineView")
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_configure_downloads(view)

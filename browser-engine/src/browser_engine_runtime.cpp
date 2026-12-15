@@ -1,4 +1,4 @@
-#include "mowser.h"
+#include "browser_engine.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -8,7 +8,7 @@
 #include "include/cef_command_line.h"
 #include "include/wrapper/cef_helpers.h"
 
-namespace mowser {
+namespace browser_engine {
 namespace {
 
 bool g_started = false;
@@ -45,9 +45,9 @@ bool exists(const std::string &path) {
 //   --autoplay-policy=document-user-activation-required
 //       A store page that starts playing a trailer with audio the moment it
 //       opens is not what pressing "Buy" asked for.
-class MowserApp : public CefApp, public CefBrowserProcessHandler {
+class BrowserEngineApp : public CefApp, public CefBrowserProcessHandler {
 public:
-    MowserApp() = default;
+    BrowserEngineApp() = default;
 
     CefRefPtr<CefBrowserProcessHandler> GetBrowserProcessHandler() override {
         return this;
@@ -73,11 +73,11 @@ public:
     }
 
 private:
-    IMPLEMENT_REFCOUNTING(MowserApp);
-    DISALLOW_COPY_AND_ASSIGN(MowserApp);
+    IMPLEMENT_REFCOUNTING(BrowserEngineApp);
+    DISALLOW_COPY_AND_ASSIGN(BrowserEngineApp);
 };
 
-CefRefPtr<MowserApp> g_app;
+CefRefPtr<BrowserEngineApp> g_app;
 
 }  // namespace
 
@@ -118,7 +118,7 @@ bool Runtime::ensure_started() {
     // reads better and aborts the process with "Invalid file descriptor to ICU
     // data received" the first time a page is opened. locales/ is the one
     // subdirectory, because that is where CEF looks for it.
-    const std::string helper = root + "/mowser-helper";
+    const std::string helper = root + "/browser-engine-helper";
     const std::string resources = root;
     const std::string locales = root + "/locales";
     const std::string icu = root + "/icudtl.dat";
@@ -155,12 +155,12 @@ bool Runtime::ensure_started() {
         // the machine, not a detail, and the journal is where this project
         // reads facts about a machine back afterwards.
         std::fprintf(stderr,
-                     "<4>mowser: running WITHOUT the renderer sandbox because this "
+                     "<4>browser-engine: running WITHOUT the renderer sandbox because this "
                      "process is root and %s is set -- this is the test harness's "
                      "path and must never be an appliance's\n",
                      kNoSandboxEnv);
     } else {
-        settings.no_sandbox = false;  // see mowser.h -- the image ships chrome-sandbox SUID
+        settings.no_sandbox = false;  // see browser_engine.h -- the image ships chrome-sandbox SUID
     }
     settings.windowless_rendering_enabled = true;
     // Neither: we drive the loop ourselves from the shell's frame. See
@@ -179,20 +179,24 @@ bool Runtime::ensure_started() {
     // user's own home because that is the one place on this appliance the
     // shell can write; /var/home/player is provisioned by tmpfiles.d.
     const char *home = ::getenv("HOME");
-    const std::string cache =
-        std::string(home != nullptr && *home != '\0' ? home : "/var/home/player") +
-        "/.local/share/marwanos/mowser";
+    const std::string data = std::string(home != nullptr && *home != '\0' ? home : "/var/home/player") + "/.local/share/";
+    // Keep a MarwanOS-era profile (cookies, extensions) while only it exists.
+    std::string cache = data + "pc1/browser-engine";
+    struct stat current_info {}, legacy_info {};
+    if (stat(cache.c_str(), &current_info) != 0 &&
+        stat((data + "marwanos/mowser").c_str(), &legacy_info) == 0 && S_ISDIR(legacy_info.st_mode))
+        cache = data + "marwanos/mowser";
     CefString(&settings.root_cache_path) = cache;
     CefString(&settings.cache_path) = cache;
 
     // EMPTY ARGV, ON PURPOSE. The real argv belongs to Godot -- it carries
     // --headless, --path and whatever else started the shell -- and handing
     // that to Chromium's command-line parser means the browser reacting to
-    // flags meant for the engine. Everything mowser needs is set above or in
+    // flags meant for the engine. Everything browser-engine needs is set above or in
     // OnBeforeCommandLineProcessing.
     CefMainArgs args(0, nullptr);
 
-    g_app = new MowserApp();
+    g_app = new BrowserEngineApp();
     if (!CefInitialize(args, settings, g_app.get(), nullptr)) {
         g_failure = "the browser engine refused to start";
         g_app = nullptr;
@@ -229,4 +233,4 @@ void Runtime::shutdown() {
     g_app = nullptr;
 }
 
-}  // namespace mowser
+}  // namespace browser_engine

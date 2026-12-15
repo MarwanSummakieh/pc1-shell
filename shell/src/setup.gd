@@ -6,9 +6,9 @@ extends Node
 ## through here, and the peers guard against each other. See setup_screen.gd for
 ## why first boot is the moment and why nothing on it is load-bearing.
 ##
-## WHERE THE STATE LIVES, and why not /var/marwanos like every other seam: this
+## WHERE THE STATE LIVES, and why not /var/pc1 like every other seam: this
 ## is the ONE thing the shell writes on its own behalf rather than asking root
-## for. /var/marwanos is root-owned by tmpfiles and the shell runs as `player`,
+## for. /var/pc1 is root-owned by tmpfiles and the shell runs as `player`,
 ## so writing there would need a request/response seam and a privileged helper
 ## -- an enormous amount of machinery for a display name. The player's own home
 ## is already writable, already per-machine, and already survives `bootc
@@ -31,10 +31,12 @@ const SetupScreen = preload("res://src/setup_screen.gd")
 const STEAM_ENTRY := {
 	"id": "steam.signin",
 	"title": "Steam",
-	"exec": ["/usr/lib/marwanos/steamctl", "signin"],
+	"exec": ["/usr/lib/pc1/steamctl", "signin"],
 }
 
-const DIR_NAME := ".local/share/marwanos"
+const DIR_NAME := ".local/share/pc1"
+## Where a MarwanOS-era machine finished setup; read while only it has the marker.
+const LEGACY_DIR_NAME := ".local/share/marwanos"
 const NAME_FILE := "profile-name"
 const DONE_FILE := "setup-done"
 
@@ -51,7 +53,7 @@ func is_open() -> bool:
 ## the build caught. It tested for an EMPTY $HOME on the theory that harnesses
 ## have none -- but the Containerfile's smoke run sets `HOME=/tmp/shell-smoke`,
 ## a real path, so `needed()` answered true, the setup screen opened during a
-## headless start, and the build failed. MARWANOS_SHELL_WINDOWED is the flag
+## headless start, and the build failed. PC1_SHELL_WINDOWED is the flag
 ## this shell already uses to mean "not the appliance" (see kiosk.gd, which
 ## drops fullscreen and the cursor policy on it), and the smoke run sets it.
 ## Reusing it keeps one answer to "is this a real machine" instead of two.
@@ -60,7 +62,7 @@ func is_open() -> bool:
 ## marker, setup could never be completed, and a screen that cannot be finished
 ## is worse than one that never appears.
 func needed() -> bool:
-	if not OS.get_environment("MARWANOS_SHELL_WINDOWED").is_empty():
+	if not OS.get_environment("PC1_SHELL_WINDOWED").is_empty():
 		return false
 	var base := _base_dir()
 	if base.is_empty():
@@ -135,7 +137,11 @@ func _base_dir() -> String:
 	var home := OS.get_environment("HOME")
 	if home.is_empty():
 		return ""
-	return home.path_join(DIR_NAME)
+	var pc1_dir := home.path_join(DIR_NAME)
+	var legacy_dir := home.path_join(LEGACY_DIR_NAME)
+	if FileAccess.file_exists(legacy_dir.path_join(DONE_FILE)) and not FileAccess.file_exists(pc1_dir.path_join(DONE_FILE)):
+		return legacy_dir
+	return pc1_dir
 
 
 ## Best-effort, and a failure is logged rather than raised. Nothing on this

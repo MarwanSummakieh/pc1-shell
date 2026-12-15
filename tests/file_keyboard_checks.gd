@@ -29,7 +29,7 @@ func run(tree: SceneTree, screen: Control, home: String, check: Callable) -> voi
 	job.cancel()
 	await finish(job, tree)
 	check.call(not FileAccess.file_exists(dest.path_join("large.dat")) and FileAccess.file_exists(source), "cancelled copy keeps the original and removes its unfinished destination")
-	check.call(Array(DirAccess.open(dest).get_files()).filter(func(name: String): return name.begins_with(".marwanos-transfer-")).is_empty(), "cancel removes hidden staging files")
+	check.call(Array(DirAccess.open(dest).get_files()).filter(func(name: String): return name.begins_with(".pc1-transfer-")).is_empty(), "cancel removes hidden staging files")
 	job = Transfer.new()
 	job.begin([source], dest, false)
 	await finish(job, tree)

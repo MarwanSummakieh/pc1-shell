@@ -17,7 +17,7 @@ func _poll(announce: bool) -> void:
 	var base := OS.get_environment("XDG_STATE_HOME")
 	if base.is_empty():
 		base = OS.get_environment("HOME").path_join(".local/state")
-	var file := FileAccess.open(base.path_join("marwanos/notifications.json"), FileAccess.READ)
+	var file := FileAccess.open(base.path_join("pc1/notifications.json"), FileAccess.READ)
 	if file == null:
 		return
 	var data: Variant = JSON.parse_string(file.get_as_text())

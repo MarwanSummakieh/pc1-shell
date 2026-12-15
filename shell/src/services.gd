@@ -17,7 +17,7 @@ extends Node
 ## THIS SEAM HAS NO PRIVILEGED HALF, and it is the only one here that does not.
 ## wifi, update, appctl, steam, display and window all cross a uid boundary:
 ## the shell asks, root acts. This one does not cross anything. The background
-## Steam client runs as `player`, marwanos-session runs as `player`, this shell
+## Steam client runs as `player`, pc1-session runs as `player`, this shell
 ## runs as `player` -- three processes, one uid, arguing about a flatpak that uid
 ## owns. So there is no allow-list to enforce and no hostile writer to defend
 ## against, and inventing a root service to carry the request would be ceremony
@@ -26,8 +26,8 @@ extends Node
 ## The files live under XDG_RUNTIME_DIR, which logind made for this user and
 ## nothing else can write:
 ##
-##   the session writes  <runtime>/marwanos/services/<id>.state    running|stopped|crashed
-##   this writes         <runtime>/marwanos/services/<id>.wanted   1|0
+##   the session writes  <runtime>/pc1/services/<id>.state    running|stopped|crashed
+##   this writes         <runtime>/pc1/services/<id>.wanted   1|0
 ##
 ## `crashed` is stopped-with-a-diagnosis: the supervisor hit its fast-failure
 ## limit and is retrying on a slow backoff. A on the row still means "start",
@@ -85,7 +85,7 @@ func _ready() -> void:
 	var runtime := OS.get_environment("XDG_RUNTIME_DIR")
 	if runtime.is_empty():
 		runtime = "/run/user/%d" % _uid()
-	_dir = runtime.path_join("marwanos/services")
+	_dir = runtime.path_join("pc1/services")
 
 	var timer := Timer.new()
 	timer.wait_time = POLL_SECONDS

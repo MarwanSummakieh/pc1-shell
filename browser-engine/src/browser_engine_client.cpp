@@ -1,4 +1,4 @@
-#include "mowser_client.h"
+#include "browser_engine_client.h"
 
 #include <cstdio>
 #include <algorithm>
@@ -7,7 +7,7 @@
 #include <cctype>
 #include "include/cef_parser.h"
 
-namespace mowser {
+namespace browser_engine {
 
 void Client::GetViewRect(CefRefPtr<CefBrowser> browser, CefRect &rect) {
     int width = 0;
@@ -60,7 +60,7 @@ void Client::OnPaint(CefRefPtr<CefBrowser> browser, PaintElementType type,
     // One line at the boundary tells them apart.
     if (!painted_once_) {
         painted_once_ = true;
-        std::fprintf(stderr, "<6>mowser: first paint %dx%d\n", width, height);
+        std::fprintf(stderr, "<6>browser-engine: first paint %dx%d\n", width, height);
     }
     sink_->sink_paint(buffer, width, height);
 }
@@ -71,7 +71,7 @@ void Client::OnAfterCreated(CefRefPtr<CefBrowser> browser) {
     // own, which is why OnBeforeClose has to clear it.
     browser_ = browser;
     devtools_registration_ = browser->GetHost()->AddDevToolsMessageObserver(this);
-    std::fprintf(stderr, "<6>mowser: browser created\n");
+    std::fprintf(stderr, "<6>browser-engine: browser created\n");
     if (sink_ != nullptr) {
         sink_->sink_browser_ready();
     }
@@ -141,13 +141,13 @@ void Client::OnDevToolsMethodResult(CefRefPtr<CefBrowser> browser, int message_i
     auto value = CefParseJSON(result, result_size, JSON_PARSER_RFC);
     auto data = value ? value->GetDictionary() : nullptr;
     if (!success || !data) {
-        std::fprintf(stderr, "<4>mowser: upload failed at stage %d: %.*s\n", upload_stage_, int(result_size), static_cast<const char *>(result));
+        std::fprintf(stderr, "<4>browser-engine: upload failed at stage %d: %.*s\n", upload_stage_, int(result_size), static_cast<const char *>(result));
         upload_token_.clear(); upload_paths_.clear(); return;
     }
     auto params = CefDictionaryValue::Create();
     std::string method;
     if (upload_stage_ == 0) {
-        params->SetString("query", "input[data-mowser-upload=\"" + upload_token_ + "\"]");
+        params->SetString("query", "input[data-browser-engine-upload=\"" + upload_token_ + "\"]");
         method = "DOM.performSearch"; upload_stage_ = 1;
     } else if (upload_stage_ == 1) {
         if (data->GetInt("resultCount") != 1) { upload_token_.clear(); return; }
@@ -180,7 +180,7 @@ bool Client::OnFileDialog(CefRefPtr<CefBrowser>, FileDialogMode mode,
     const CefString &title, const CefString &, const std::vector<CefString> &filters,
     const std::vector<CefString> &extensions, const std::vector<CefString> &,
     CefRefPtr<CefFileDialogCallback> callback) {
-    std::fprintf(stderr, "<6>mowser: file chooser requested, mode=%d filters=%zu extensions=%zu\n", int(mode), filters.size(), extensions.size());
+    std::fprintf(stderr, "<6>browser-engine: file chooser requested, mode=%d filters=%zu extensions=%zu\n", int(mode), filters.size(), extensions.size());
     if (!sink_ || file_dialog_ || (mode != FILE_DIALOG_OPEN && mode != FILE_DIALOG_OPEN_MULTIPLE)) {
         callback->Cancel(); return true;
     }
@@ -280,7 +280,7 @@ bool Client::OnProcessMessageReceived(CefRefPtr<CefBrowser> browser,
     CefRefPtr<CefFrame> frame, CefProcessId source_process,
     CefRefPtr<CefProcessMessage> message) {
     if (source_process != PID_RENDERER) return false;
-    if (message->GetName() == "mowser.file_input") {
+    if (message->GetName() == "browser-engine.file_input") {
         auto args = message->GetArgumentList();
         if (sink_ && args->GetSize() == 3 && upload_token_.empty()) {
             upload_token_ = args->GetString(0).ToString();
@@ -300,7 +300,7 @@ bool Client::OnProcessMessageReceived(CefRefPtr<CefBrowser> browser,
         }
         return true;
     }
-    if (message->GetName() != "mowser.keyboard_context")
+    if (message->GetName() != "browser-engine.keyboard_context")
         return false;
     auto args = message->GetArgumentList();
     if (sink_ && args->GetSize() == 5) {
@@ -311,4 +311,4 @@ bool Client::OnProcessMessageReceived(CefRefPtr<CefBrowser> browser,
     return true;
 }
 
-}  // namespace mowser
+}  // namespace browser_engine

@@ -5,10 +5,10 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/pc1-download-check.XXXXXX")"
 trap 'rm -rf -- "$work"' EXIT
 cp -a "$repo/shell" "$work/shell"
 rm -rf -- "$work/shell/.godot"
-rm -f -- "$work/shell/bin/mowser.gdextension"
+rm -f -- "$work/shell/bin/browser-engine.gdextension"
 export XDG_DATA_HOME="$work/data" XDG_CONFIG_HOME="$work/config" XDG_CACHE_HOME="$work/cache"
-export MARWANOS_SHELL_WINDOWED=1 MARWANOS_SHELL_STATUS_DIR="$work/status"
-export MARWANOS_HISTORY_HOME="$work/history" MARWANOS_WINDOWS_HOME="$work/windows"
+export PC1_SHELL_WINDOWED=1 PC1_SHELL_STATUS_DIR="$work/status"
+export PC1_HISTORY_HOME="$work/history" PC1_WINDOWS_HOME="$work/windows"
 "${GODOT_BIN:-godot}" --headless --path "$work/shell" --import > "$work/import.log" 2>&1
 "${GODOT_BIN:-godot}" --headless --path "$work/shell" --script "$repo/tests/download_install_shell.gd" --audio-driver Dummy > "$work/check.log" 2>&1 || { cat "$work/check.log"; exit 1; }
 cat "$work/check.log"

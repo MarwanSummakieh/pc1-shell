@@ -11,13 +11,13 @@ rm -rf -- "$work/shell/.godot"
 # tools_shell.gd includes dedicated file_keyboard_checks.gd operation and picker tests.
 # Headless UI/file tests also cover the engine-unavailable recovery state.
 # Real browser rendering is exercised separately with its payload installed.
-rm -f -- "$work/shell/bin/mowser.gdextension"
+rm -f -- "$work/shell/bin/browser-engine.gdextension"
 mkdir -p "$work/files/source" "$work/files/destination"
 mkdir -p "$work/files/with-link"
 printf 'Original data\n' > "$work/files/with-link/original.txt"
 ln -s original.txt "$work/files/with-link/link.txt"
-export MARWANOS_SHELL_FILES_HOME="$work/files"
-export MARWANOS_SHELL_WINDOWED=1
+export PC1_SHELL_FILES_HOME="$work/files"
+export PC1_SHELL_WINDOWED=1
 export PC1_TOOLS_TEST_HOME="$work/files"
 export PC1_TOOLS_CROSS_HOME="$cross"
 export XDG_DATA_HOME="$work/data"

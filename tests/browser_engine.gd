@@ -34,7 +34,7 @@ func focus_field(y: float, expected_type: String, expected_mode: String = "") ->
 	return false
 
 func _run() -> void:
-	if not ClassDB.class_exists("MowserView"):
+	if not ClassDB.class_exists("BrowserEngineView"):
 		push_error("FAIL: Chromium engine not registered")
 		quit(1)
 		return

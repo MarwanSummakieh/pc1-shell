@@ -11,7 +11,7 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
-	OS.set_environment("MARWANOS_COMPOSITOR", "gamescope")
+	OS.set_environment("PC1_COMPOSITOR", "gamescope")
 	root.gui_embed_subwindows = false
 	var app := Window.new()
 	app.title = "Desktop geometry fixture"

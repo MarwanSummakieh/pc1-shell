@@ -61,12 +61,12 @@ func _run() -> void:
 	await press(JOY_BUTTON_A)
 	check(screen.visible and launcher.is_minimized() and OS.is_process_running(pid), "real app minimized with wrapper alive")
 	await create_timer(0.7).timeout
-	if OS.get_environment("MARWANOS_COMPOSITOR") == "x11":
+	if OS.get_environment("PC1_COMPOSITOR") == "x11":
 		check(root.get_node("Kiosk").focused_window() == root.get_node("Kiosk").Focus.SHELL, "Openbox gives actual foreground focus to home")
 	launcher.launch(entry)
 	await wait_app(launcher)
 	check(launcher.app_on_screen() and launcher._pid == pid, "real app resumes without respawn")
-	if OS.get_environment("MARWANOS_COMPOSITOR") == "x11":
+	if OS.get_environment("PC1_COMPOSITOR") == "x11":
 		check(root.get_node("Kiosk").focused_window() == root.get_node("Kiosk").Focus.ELSEWHERE, "Openbox gives actual foreground focus to app")
 	check(root.get_node("Kiosk").focus_app_keyboard(), "typing targets real app keyboard focus")
 	for cycle in 3:
@@ -76,7 +76,7 @@ func _run() -> void:
 		await press(JOY_BUTTON_A)
 		await create_timer(0.7).timeout
 		check(screen.visible and launcher.is_minimized() and OS.is_process_running(pid), "repeat %d preserves minimized process" % cycle)
-		if OS.get_environment("MARWANOS_COMPOSITOR") == "x11":
+		if OS.get_environment("PC1_COMPOSITOR") == "x11":
 			check(root.get_node("Kiosk").focused_window() == root.get_node("Kiosk").Focus.SHELL, "repeat %d focuses home" % cycle)
 		launcher.launch(entry)
 		await wait_app(launcher)

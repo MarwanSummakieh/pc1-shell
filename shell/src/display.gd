@@ -5,12 +5,12 @@ extends Node
 ##
 ## The wifi, update and appctl seams' shape, reused a fourth time: the shell
 ## writes a one-line request file into a player-owned directory under /run and
-## marwanos-display-profile (root) consumes it. The word it carries is one of
+## pc1-display-profile (root) consumes it. The word it carries is one of
 ## PROFILES and nothing else, and the ROOT side checks that again against its own
 ## copy of the list -- nothing there needs to trust this file.
 ##
 ## THE SHELL DOES NOT WRITE /var. The profile lives in
-## /var/marwanos/display.profile because it has to survive image upgrades, and
+## /var/pc1/display.profile because it has to survive image upgrades, and
 ## /var is root's. The shell has no permission there and no business there: that
 ## file decides whether the machine can put a picture on the screen at all.
 ##
@@ -19,7 +19,7 @@ extends Node
 ## could test a fix against the hardware that had the problem. The person who CAN
 ## see the flicker is the person on the couch with a pad, so the experiment ships
 ## to them: A cycles through named display configurations, each of which rules a
-## different cause in or out. See /usr/lib/marwanos/session/marwanos-session for
+## different cause in or out. See /usr/lib/pc1/session/pc1-session for
 ## what each one actually asks gamescope for.
 ##
 ## NOTHING HERE RESTARTS ANYTHING. A profile only takes effect when gamescope is
@@ -39,13 +39,13 @@ signal state_changed(state: String, profile: String)
 
 const POLL_SECONDS := 2.0
 
-const STATE_FILE := "/run/marwanos/display.state"
-const REQUEST_FILE := "/run/marwanos/display/request"
+const STATE_FILE := "/run/pc1/display.state"
+const REQUEST_FILE := "/run/pc1/display/request"
 
-const STATUS_DIR_ENV := "MARWANOS_SHELL_STATUS_DIR"
+const STATUS_DIR_ENV := "PC1_SHELL_STATUS_DIR"
 
-## In cycle order, and it is the same order as PROFILE_LIST in marwanos-session
-## and PROFILES in marwanos-display-profile. All three copies exist so that no
+## In cycle order, and it is the same order as PROFILE_LIST in pc1-session
+## and PROFILES in pc1-display-profile. All three copies exist so that no
 ## one of them has to start before the others can work; the Containerfile greps
 ## the two shell-script copies against each other at build time, and this one is
 ## checked by the root side at runtime -- a word this list invented would simply
@@ -77,7 +77,7 @@ const LABELS := {
 	"raw": "Panel default, direct",
 }
 
-## Matches PROFILE_DEFAULT in marwanos-session. What the session uses when the
+## Matches PROFILE_DEFAULT in pc1-session. What the session uses when the
 ## file is absent, which on a machine nobody has touched is the true answer.
 const DEFAULT_PROFILE := "steady"
 

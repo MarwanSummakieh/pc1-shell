@@ -32,7 +32,7 @@ func _init() -> void:
 	unresizable = true
 	transient = false
 	exclusive = false
-	title = "MarwanOS achievement notification"
+	title = "PC1 achievement notification"
 	set_process_input(false)
 	set_process_unhandled_input(false)
 	gui_disable_input = true
