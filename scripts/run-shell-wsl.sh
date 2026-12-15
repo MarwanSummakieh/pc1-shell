@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 #
-# Run the MarwanOS shell on the WSLg desktop, for looking at the UI without a
+# Run the PC1 shell on the WSLg desktop, for looking at the UI without a
 # boot, a stick, or a VM.
 #
 #   wsl -d FedoraLinux-43 -u root -e bash scripts/run-shell-wsl.sh
 #
 # ERROR_SCREEN=1 draws the supervision loop's error frame instead of the home
-# rail -- the same binary and the same variable marwanos-session uses when the
+# rail -- the same binary and the same variable pc1-session uses when the
 # crash guard gives up, so what you see is what the TV would show.
 #
 # STATUS_DIR=/some/dir mounts a directory of status-file fixtures and points
-# MARWANOS_SHELL_STATUS_DIR at it, so the top bar's network word and the Steam
+# PC1_SHELL_STATUS_DIR at it, so the top bar's network word and the Steam
 # card's install narration can be exercised without an appliance. Drop any of
 # network.state (`online`/`offline`), network.info (`wifi HomeNet`),
 # apps.tsv (six tab-separated fields: id, name, comment, icon, exec, state),
@@ -49,15 +49,15 @@
 #     Godot cannot create its user data directory and dies before drawing.
 #     HOME is forced onto a tmpfs.
 #   * The kiosk policy is fullscreen, borderless and cursorless, which on a
-#     desktop is a screen you cannot get out of. MARWANOS_SHELL_WINDOWED is what
+#     desktop is a screen you cannot get out of. PC1_SHELL_WINDOWED is what
 #     kiosk.gd reads to skip it. Nothing on the appliance sets that variable.
 #
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RUNTIME_IMAGE="${RUNTIME_IMAGE:-ghcr.io/marwansummakieh/marwanos:latest}"
-EXPORT_IMAGE="${EXPORT_IMAGE:-marwanos-shell-export:latest}"
-BIN_OUT="${BIN_OUT:-/var/tmp/marwanos-shell}"
+EXPORT_IMAGE="${EXPORT_IMAGE:-pc1-shell-export:latest}"
+BIN_OUT="${BIN_OUT:-/var/tmp/pc1-shell}"
 DISPLAY="${DISPLAY:-:0}"
 
 die() { echo >&2; echo "run-shell-wsl: $*" >&2; exit 1; }
@@ -80,7 +80,7 @@ podman build \
 echo "==> Extracting the binary"
 cid="$(podman create "$EXPORT_IMAGE" /bin/true)"
 trap 'podman rm -f "$cid" >/dev/null 2>&1 || true' EXIT
-podman cp "${cid}:/out/usr/lib/marwanos/shell/marwanos-shell" "$BIN_OUT"
+podman cp "${cid}:/out/usr/lib/pc1/shell/pc1-shell" "$BIN_OUT"
 podman rm -f "$cid" >/dev/null
 trap - EXIT
 chmod 0755 "$BIN_OUT"
@@ -125,7 +125,7 @@ TTY_FLAGS=()
 STATUS_ARGS=()
 if [[ -n "${STATUS_DIR:-}" ]]; then
     [[ -d "$STATUS_DIR" ]] || die "STATUS_DIR=$STATUS_DIR is not a directory"
-    STATUS_ARGS=(-e MARWANOS_SHELL_STATUS_DIR=/status -v "${STATUS_DIR}:/status:ro")
+    STATUS_ARGS=(-e PC1_SHELL_STATUS_DIR=/status -v "${STATUS_DIR}:/status:ro")
 fi
 
 # --network=none because the shell has no business reaching anything, and a
@@ -136,12 +136,12 @@ exec podman run --rm "${TTY_FLAGS[@]}" \
     -e DISPLAY="$DISPLAY" \
     -e HOME=/godothome \
     -e XDG_RUNTIME_DIR=/godothome \
-    -e MARWANOS_SHELL_WINDOWED=1 \
-    -e MARWANOS_SHELL_ERROR_SCREEN="${ERROR_SCREEN:-}" \
+    -e PC1_SHELL_WINDOWED=1 \
+    -e PC1_SHELL_ERROR_SCREEN="${ERROR_SCREEN:-}" \
     "${STATUS_ARGS[@]}" \
     --tmpfs /godothome:rw,mode=1777 \
     -v /tmp/.X11-unix/X0:/tmp/.X11-unix/X0 \
-    -v "${BIN_OUT}:/usr/lib/marwanos/shell/marwanos-shell:ro" \
-    --entrypoint /usr/lib/marwanos/shell/marwanos-shell \
+    -v "${BIN_OUT}:/usr/lib/pc1/shell/pc1-shell:ro" \
+    --entrypoint /usr/lib/pc1/shell/pc1-shell \
     "$RUNTIME_IMAGE" \
     "${RENDER_ARGS[@]}" --audio-driver Dummy --max-fps 60

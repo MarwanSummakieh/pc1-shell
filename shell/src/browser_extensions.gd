@@ -3,11 +3,11 @@ extends Node
 signal completed(action: String, result: Dictionary)
 
 const ROOT := "user://browser-extensions"
-const HELPER := "/usr/lib/marwanos/browser_extensions.py"
+const HELPER := "/usr/lib/pc1/browser_extensions.py"
 var _worker: Thread
 
 static func installed_entries() -> Array:
-	var profile := OS.get_environment("HOME").path_join(".local/share/marwanos/mowser/Default")
+	var profile := _pc1_data(OS.get_environment("HOME"), "browser-engine", "mowser").path_join("Default")
 	var preferences: Variant = JSON.parse_string(FileAccess.get_file_as_string(profile.path_join("Preferences"))) if FileAccess.file_exists(profile.path_join("Preferences")) else {}
 	var registered: Dictionary = preferences.get("extensions", {}).get("settings", {}) if preferences is Dictionary else {}
 	var result: Array = []
@@ -76,9 +76,9 @@ static func page_url(entry: Dictionary, active_paths: PackedStringArray) -> Stri
 	return ""
 
 static func run_helper(action: String, value: String = "", digest: String = "") -> Dictionary:
-	var helper := OS.get_environment("MARWANOS_BROWSER_EXTENSIONS_HELPER")
+	var helper := OS.get_environment("PC1_BROWSER_EXTENSIONS_HELPER")
 	if helper.is_empty(): helper = HELPER
-	var python := OS.get_environment("MARWANOS_BROWSER_EXTENSIONS_PYTHON")
+	var python := OS.get_environment("PC1_BROWSER_EXTENSIONS_PYTHON")
 	if python.is_empty(): python = "python3"
 	if not FileAccess.file_exists(helper):
 		return {"ok": false, "error": "The extension installer is missing from this image."}
@@ -106,3 +106,12 @@ func _exit_tree() -> void:
 	if _worker != null:
 		_worker.wait_to_finish()
 		_worker = null
+
+
+## ~/.local/share/pc1/<name>, or the MarwanOS-era folder while only that exists.
+static func _pc1_data(home_dir: String, folder_name: String, legacy_name: String) -> String:
+	var pc1_dir := home_dir.path_join(".local/share/pc1").path_join(folder_name)
+	var legacy_dir := home_dir.path_join(".local/share/marwanos").path_join(legacy_name)
+	if DirAccess.dir_exists_absolute(legacy_dir) and not DirAccess.dir_exists_absolute(pc1_dir):
+		return legacy_dir
+	return pc1_dir

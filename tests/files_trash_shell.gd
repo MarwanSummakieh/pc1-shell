@@ -41,9 +41,9 @@ func write(path: String) -> void:
 	file.close()
 
 func _run() -> void:
-	fixture = OS.get_environment("MARWANOS_SHELL_FILES_HOME")
+	fixture = OS.get_environment("PC1_SHELL_FILES_HOME")
 	if fixture.is_empty():
-		push_error("Set MARWANOS_SHELL_FILES_HOME to an isolated fixture directory")
+		push_error("Set PC1_SHELL_FILES_HOME to an isolated fixture directory")
 		quit(1)
 		return
 	# Test deletion only inside a separate trash rooted in this fixture.
@@ -75,7 +75,7 @@ func _run() -> void:
 		check(screen._pane().history_move(-1) and screen._pane().place_root == fixture, "history restores the previous location root at %s" % dimensions)
 		check(screen._pane().history_move(1) and screen._pane().place_root == Trash.LOCATION, "history returns to Trash bin with its own root at %s" % dimensions)
 		check(screen._pane()._items.all(func(item: Control): return item.entry.name in ["Deleted notes.txt", "Deleted folder"]), "trash shows original names at %s" % dimensions)
-		var capture_dir := OS.get_environment("MARWANOS_FILES_CAPTURE")
+		var capture_dir := OS.get_environment("PC1_FILES_CAPTURE")
 		if not capture_dir.is_empty() and DisplayServer.get_name() != "headless":
 			RenderingServer.force_draw(false)
 			await RenderingServer.frame_post_draw

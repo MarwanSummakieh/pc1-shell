@@ -18,7 +18,7 @@ extends Node
 ##
 ## What this file deliberately does NOT do is choose a screen. The single screen is
 ## delivered below the shell -- `video=<internal>:d` in the kargs,
-## marwanos-panel.service, and WLR_DRM_DEVICES under plan B (see ADR 0007) -- and
+## pc1-panel.service, and WLR_DRM_DEVICES under plan B (see ADR 0007) -- and
 ## it is delivered there because that is the only layer that also covers the boot.
 ## Every client-side fix leaves the lid panel showing plymouth for the whole of it.
 ##
@@ -111,7 +111,7 @@ func _notification(what: int) -> void:
 ## misconfigured machine could trip into, it is a variable that only exists if a
 ## human typed it. That is the same shape as D5's devmode flag and deliberately
 ## not the same shape as the compositor lever ADR 0005 removed.
-const WINDOWED_ENV := "MARWANOS_SHELL_WINDOWED"
+const WINDOWED_ENV := "PC1_SHELL_WINDOWED"
 
 ## 16:9, because the design surface is 1920x1080 and a desk window that is not
 ## 16:9 pillarboxes itself -- which would make every judgement about margins and
@@ -307,7 +307,7 @@ var _overlay_active := false
 # minimised itself mid-test would look like a crash. Same guard as every other
 # kiosk policy: the appliance never sets WINDOWED_ENV, so the branch below is
 # unreachable there. (The profile check would catch a desk run anyway -- no
-# session means no MARWANOS_WINDOW_PROFILE means `plain` -- but the two guards
+# session means no PC1_WINDOW_PROFILE means `plain` -- but the two guards
 # answer different questions and neither is the other's excuse.)
 #
 # THE ORDER MATTERS AT BOTH ENDS. Yielded only after the watchdog reports
@@ -473,7 +473,7 @@ var _focus_request := 0
 
 
 func _x11_session() -> bool:
-	return OS.get_environment("MARWANOS_COMPOSITOR") == "x11"
+	return OS.get_environment("PC1_COMPOSITOR") == "x11"
 
 
 func _focus_property() -> String:

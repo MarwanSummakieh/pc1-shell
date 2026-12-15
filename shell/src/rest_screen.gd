@@ -12,7 +12,7 @@ var _poll := 0.0
 
 
 static func supported() -> bool:
-	return OS.get_name() == "Linux" and OS.get_environment("MARWANOS_COMPOSITOR") == "x11" \
+	return OS.get_name() == "Linux" and OS.get_environment("PC1_COMPOSITOR") == "x11" \
 		and not OS.get_environment("DISPLAY").is_empty()
 
 
@@ -46,7 +46,7 @@ func _xset(arguments: Array) -> Dictionary:
 
 func _state_path() -> String:
 	var runtime := OS.get_environment("XDG_RUNTIME_DIR")
-	return runtime.path_join("marwanos/rest-display.json") if not runtime.is_empty() else ""
+	return runtime.path_join("pc1/rest-display.json") if not runtime.is_empty() else ""
 
 
 func begin() -> bool:

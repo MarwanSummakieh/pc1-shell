@@ -4,7 +4,7 @@ extends Node
 ## ordinary application windows. AT-SPI identifies editors; the helper checks
 ## their real focus again before delivering each edit. Field values stay in apps.
 const Keyboard = preload("res://src/keyboard.gd")
-var _helper := "/usr/lib/marwanos/text_input.py"
+var _helper := "/usr/lib/pc1/text_input.py"
 var _directory := ""
 var _pid := -1
 var _clock := 0.0
@@ -19,13 +19,13 @@ var _ready_for_input := false
 var _direct_editor: Callable
 
 func _ready() -> void:
-	var override := OS.get_environment("MARWANOS_TEXT_INPUT_HELPER")
+	var override := OS.get_environment("PC1_TEXT_INPUT_HELPER")
 	if not override.is_empty(): _helper = override
 	var runtime := OS.get_environment("XDG_RUNTIME_DIR")
 	if OS.get_name() != "Linux" or DisplayServer.get_name() != "X11" or runtime.is_empty() or not FileAccess.file_exists(_helper):
 		set_process(false)
 		return
-	_directory = runtime.path_join("marwanos/text-input-%d" % OS.get_process_id())
+	_directory = runtime.path_join("pc1/text-input-%d" % OS.get_process_id())
 	DirAccess.make_dir_recursive_absolute(_directory)
 	_pid = OS.create_process("/usr/bin/python3", [_helper, "--directory", _directory, "--shell-pid", str(OS.get_process_id())])
 	Launcher.launch_finished.connect(func(_entry: Dictionary): close())
@@ -92,7 +92,7 @@ func _open() -> void:
 	_window = Window.new()
 	_window.visible = false
 	_window.force_native = true
-	_window.title = "MarwanOS keyboard"
+	_window.title = "PC1 keyboard"
 	_window.borderless = true
 	_window.unresizable = true
 	_window.always_on_top = true
@@ -129,7 +129,7 @@ func _layout_window() -> void:
 	var native_position := screen.position + Vector2i((Vector2(screen.size - native_size) * _keyboard._saved_position).round())
 	_window.initial_position = Window.WINDOW_INITIAL_POSITION_ABSOLUTE
 	_window.position = native_position
-	var external := OS.get_environment("MARWANOS_COMPOSITOR") != "x11" and DisplayServer.get_name() == "X11"
+	var external := OS.get_environment("PC1_COMPOSITOR") != "x11" and DisplayServer.get_name() == "X11"
 	_window.size = Vector2i.ONE if external else native_size
 	_window.show()
 	# gamescope needs an explicit external-overlay property for native windows.
@@ -193,7 +193,7 @@ func handle_input(event: InputEvent) -> bool:
 	if not is_open():
 		# A native-window shortcut can close the board before the main viewport
 		# receives the same broker event. Consume it before Steam/app handling.
-		if event.get_meta("marwanos_keyboard_input", false):
+		if event.get_meta("pc1_keyboard_input", false):
 			get_viewport().set_input_as_handled()
 			return true
 		return false

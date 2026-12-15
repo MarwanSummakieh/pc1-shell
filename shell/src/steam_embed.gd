@@ -7,7 +7,7 @@ signal navigation_requested()
 var snapshot: Dictionary = {}
 var _surface: Control = null
 var _folder := ""
-var _helper := "/usr/lib/marwanos/steam_embed.py"
+var _helper := "/usr/lib/pc1/steam_embed.py"
 var _pid := -1
 var _clock := 0.0
 var _want_focus := false
@@ -17,14 +17,14 @@ var _last_game := 0
 var _unresponsive := false
 
 func _ready() -> void:
-	_folder = OS.get_environment("XDG_RUNTIME_DIR").path_join("marwanos/steam-embed")
-	var override := OS.get_environment("MARWANOS_STEAM_EMBED_HELPER")
+	_folder = OS.get_environment("XDG_RUNTIME_DIR").path_join("pc1/steam-embed")
+	var override := OS.get_environment("PC1_STEAM_EMBED_HELPER")
 	if not override.is_empty():
 		_helper = override
 
 func supported() -> bool:
-	var enabled := OS.get_environment("MARWANOS_STEAM_EMBED") == "1" or not OS.get_environment("MARWANOS_STEAM_EMBED_HELPER").is_empty()
-	return enabled and OS.get_environment("MARWANOS_COMPOSITOR") == "x11" and FileAccess.file_exists(_helper)
+	var enabled := OS.get_environment("PC1_STEAM_EMBED") == "1" or not OS.get_environment("PC1_STEAM_EMBED_HELPER").is_empty()
+	return enabled and OS.get_environment("PC1_COMPOSITOR") == "x11" and FileAccess.file_exists(_helper)
 
 func show_pane(surface: Control) -> void:
 	_surface = surface
@@ -102,7 +102,7 @@ func launch_fullscreen() -> void:
 		if int(snapshot.get("client", 0)) != 0 and OS.is_process_running(_pid):
 			return
 	Launcher.launch({"id": "steam.signin", "title": "Steam", "kind": "application",
-		"state": "installed", "exec": ["/usr/lib/marwanos/steamctl", "signin"]})
+		"state": "installed", "exec": ["/usr/lib/pc1/steamctl", "signin"]})
 
 func close_game() -> void:
 	_command("close_game")
@@ -163,7 +163,7 @@ func _process(delta: float) -> void:
 			_last_game = appid
 			_want_focus = false
 			var entry := {"id": "steam." + str(appid), "title": "Steam game " + str(appid),
-				"kind": "game", "state": "installed", "exec": ["/usr/lib/marwanos/steamctl", "launch", str(appid)]}
+				"kind": "game", "state": "installed", "exec": ["/usr/lib/pc1/steamctl", "launch", str(appid)]}
 			for installed in Installed.apps:
 				if installed.get("id", "") == entry.id:
 					entry = installed.duplicate()

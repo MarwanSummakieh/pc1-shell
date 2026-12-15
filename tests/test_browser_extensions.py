@@ -6,7 +6,7 @@ import tempfile
 import unittest
 import zipfile
 
-HELPER = Path(__file__).resolve().parents[1] / 'os/files/usr/lib/marwanos/browser_extensions.py'
+HELPER = Path(__file__).resolve().parents[1] / 'os/files/usr/lib/pc1/browser_extensions.py'
 spec = importlib.util.spec_from_file_location('browser_extensions', HELPER)
 extensions = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(extensions)

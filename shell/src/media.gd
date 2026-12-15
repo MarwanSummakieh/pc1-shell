@@ -4,7 +4,7 @@ extends Node
 ## THE REMOVABLE MEDIA SEAM -- one verb, "eject".
 ##
 ## Mounting is NOT here and deliberately never will be: a stick is mounted by
-## udev the moment it is plugged in (see /usr/lib/marwanos/usbmount), before
+## udev the moment it is plugged in (see /usr/lib/pc1/usbmount), before
 ## anything in the shell knows it exists, and a file manager that had to ASK for
 ## a mount would be a file manager that shows nothing until someone finds the
 ## right button. What the shell does need is the other direction -- taking one
@@ -13,11 +13,11 @@ extends Node
 ##
 ## The update and wifi seams' shape, reused verbatim:
 ##
-##   the shell writes  /run/marwanos/media/request   (0700 player-owned dir)
-##   this reads        /run/marwanos/media.state     <state>TAB<mount>TAB<detail>
+##   the shell writes  /run/pc1/media/request   (0700 player-owned dir)
+##   this reads        /run/pc1/media.state     <state>TAB<mount>TAB<detail>
 ##
 ## WHAT CROSSES THE BOUNDARY IS A MOUNT POINT, and the privileged half is what
-## narrows it: marwanos-usbmount refuses any path that is not a directory
+## narrows it: pc1-usbmount refuses any path that is not a directory
 ## directly under /run/media/<user>/ that it is currently the mounter of. The
 ## shell offering only paths it found by listing that directory is a
 ## convenience, not the boundary -- see the script.
@@ -28,10 +28,10 @@ signal state_changed(state: String, mount: String, detail: String)
 
 const POLL_SECONDS := 1.0
 
-const STATE_FILE := "/run/marwanos/media.state"
-const REQUEST_FILE := "/run/marwanos/media/request"
+const STATE_FILE := "/run/pc1/media.state"
+const REQUEST_FILE := "/run/pc1/media/request"
 
-const STATUS_DIR_ENV := "MARWANOS_SHELL_STATUS_DIR"
+const STATUS_DIR_ENV := "PC1_SHELL_STATUS_DIR"
 
 var state: String = "unknown"
 var mount: String = ""

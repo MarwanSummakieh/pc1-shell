@@ -1,4 +1,4 @@
-; MarwanOS shell -- Godot project settings.
+; PC1 shell -- Godot project settings.
 ;
 ; Godot rewrites this file whenever a setting changes in the editor, and its
 ; writer does not preserve comments. Everything load-bearing below is repeated in
@@ -8,7 +8,7 @@ config_version=5
 
 [application]
 
-config/name="MarwanOS Shell"
+config/name="PC1 Shell"
 config/description="PC1 controller-first desktop, browser, files and applications."
 run/main_scene="res://scenes/shell_root.tscn"
 
@@ -26,7 +26,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0.066667, 0.086275, 0.109804, 1)
 
-; stdout is a pipe into the journal -- marwanos-session re-execs itself through
+; stdout is a pipe into the journal -- pc1-session re-execs itself through
 ; `systemd-cat` and the client inherits those descriptors -- and a pipe is
 ; block-buffered. Without this, a release build holds log lines until the buffer
 ; fills or the process dies. On a machine whose only debugging surface is

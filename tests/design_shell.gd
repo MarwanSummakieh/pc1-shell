@@ -35,7 +35,7 @@ func _run() -> void:
 	for child in installed.get_children():
 		if child is Timer:
 			child.stop()
-	var artwork := OS.get_environment("MARWANOS_DESIGN_ART")
+	var artwork := OS.get_environment("PC1_DESIGN_ART")
 	installed.apps = []
 	var ids := ["1778820", "1030300", "1245620", "1551360", "1145360", "1091500"]
 	var titles := ["TEKKEN 8", "Hollow Knight: Silksong", "Elden Ring", "Forza Horizon 5", "Hades", "Cyberpunk 2077"]
@@ -208,7 +208,7 @@ func _run() -> void:
 	quit(1 if failures else 0)
 
 func capture(viewport: SubViewport, name_text: String) -> void:
-	var folder := OS.get_environment("MARWANOS_DESIGN_CAPTURE")
+	var folder := OS.get_environment("PC1_DESIGN_CAPTURE")
 	if folder.is_empty() or DisplayServer.get_name() == "headless":
 		return
 	# Offscreen viewports must also render while a desktop preview is minimised.

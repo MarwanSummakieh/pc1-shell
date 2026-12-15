@@ -1,4 +1,4 @@
-# Building mowser: the extension the shell loads, and the helper CEF re-executes.
+# Building browser-engine: the extension the shell loads, and the helper CEF re-executes.
 #
 # A MAKEFILE RATHER THAN SCONS, which is what godot-cpp itself uses and what
 # every GDExtension tutorial reaches for. The reason is that this build has
@@ -13,7 +13,7 @@
 #
 #   CEF_ROOT     unpacked CEF binary distribution (include/, Release/, libcef_dll/)
 #   GODOT_CPP    built godot-cpp checkout (include/, gen/include/, bin/lib*.a)
-#   OUT          where to write libmowser.so and mowser-helper
+#   OUT          where to write libbrowser_engine.so and browser-engine-helper
 
 CEF_ROOT  ?= /build/cef
 GODOT_CPP ?= /build/godot-cpp
@@ -58,7 +58,7 @@ LIBS = -L$(CEF_ROOT)/Release -lcef $(CEF_WRAPPER) $(GODOT_CPP_LIB)
 # libcef.so carries undefined references to a long tail of system libraries --
 # NSS for certificates, ALSA for audio, dbus, cairo, pango, at-spi, Xdamage,
 # Xfixes, CUPS -- which it resolves ITSELF at load time. They are Chromium's
-# dependencies, not this project's: nothing in mowser/src calls any of them,
+# dependencies, not this project's: nothing in browser-engine/src calls any of them,
 # and linking the -devel half of fifteen packages into this build to satisfy
 # symbols that belong to somebody else's library would be inventing a
 # dependency to describe one that already exists.
@@ -71,16 +71,16 @@ LIBS = -L$(CEF_ROOT)/Release -lcef $(CEF_WRAPPER) $(GODOT_CPP_LIB)
 # is not the one to enforce it.
 LDFLAGS_SHARED = -Wl,--allow-shlib-undefined
 
-EXT_SOURCES = src/mowser_runtime.cpp src/mowser_client.cpp src/mowser_downloads.cpp src/mowser_extensions.cpp src/mowser_view.cpp \
+EXT_SOURCES = src/browser_engine_runtime.cpp src/browser_engine_client.cpp src/browser_engine_downloads.cpp src/browser_engine_extensions.cpp src/browser_engine_view.cpp \
               src/register_types.cpp
 
 .PHONY: all clean
-all: $(OUT)/libmowser.so $(OUT)/mowser-helper
+all: $(OUT)/libbrowser_engine.so $(OUT)/browser-engine-helper
 
-$(OUT)/libmowser.so: $(EXT_SOURCES) src/mowser.h src/mowser_client.h src/mowser_view.h src/mowser_extensions.h
+$(OUT)/libbrowser_engine.so: $(EXT_SOURCES) src/browser_engine.h src/browser_engine_client.h src/browser_engine_view.h src/browser_engine_extensions.h
 	@mkdir -p $(OUT)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -shared -o $@ $(EXT_SOURCES) $(LIBS) \
-	    $(LDFLAGS_SHARED) -Wl,-rpath,'$(MOWSER_INSTALL_DIR):$$ORIGIN'
+	    $(LDFLAGS_SHARED) -Wl,-rpath,'$(BROWSER_ENGINE_INSTALL_DIR):$$ORIGIN'
 
 # THE RPATH IS LOAD-BEARING on both outputs, and it is ABSOLUTE rather than
 # $ORIGIN. libcef.so is not in the system library path and must not be -- it is
@@ -90,19 +90,19 @@ $(OUT)/libmowser.so: $(EXT_SOURCES) src/mowser.h src/mowser_client.h src/mowser_
 # $ORIGIN was the first spelling and it is wrong for the EXTENSION, because
 # $ORIGIN is wherever Godot's exporter decided to stage its copy: the exporter
 # copies a GDExtension library next to the exported binary (it will not export
-# at all if it cannot), so libmowser.so runs from the shell's directory while
+# at all if it cannot), so libbrowser_engine.so runs from the shell's directory while
 # the engine sits in the payload directory on purpose. An absolute rpath is the
 # only one that is true in both places.
 #
 # The helper keeps $ORIGIN as well: it is installed INTO the payload directory
 # and never moves, and a binary that can find its own engine without depending
 # on an absolute path is the more robust of the two.
-MOWSER_INSTALL_DIR ?= /usr/lib/marwanos/mowser
-$(OUT)/mowser-helper: src/subprocess.cpp
+BROWSER_ENGINE_INSTALL_DIR ?= /usr/lib/pc1/browser-engine
+$(OUT)/browser-engine-helper: src/subprocess.cpp
 	@mkdir -p $(OUT)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -o $@ src/subprocess.cpp \
 	    -L$(CEF_ROOT)/Release -lcef $(CEF_WRAPPER) \
 	    $(LDFLAGS_SHARED) -Wl,-rpath,'$$ORIGIN'
 
 clean:
-	rm -f $(OUT)/libmowser.so $(OUT)/mowser-helper
+	rm -f $(OUT)/libbrowser_engine.so $(OUT)/browser-engine-helper

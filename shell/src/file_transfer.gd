@@ -140,7 +140,7 @@ func _start_source(source: String) -> void:
 	if _cut and atomic_move(_source, _target):
 		completed.append({"source": _source, "name": _target.get_file()})
 		return
-	_stage = _destination.path_join(".marwanos-transfer-%s-%s" % [Time.get_ticks_usec(), randi()])
+	_stage = _destination.path_join(".pc1-transfer-%s-%s" % [Time.get_ticks_usec(), randi()])
 	_links_before = skipped_links
 	_originals.clear()
 	_tasks = [{"source": _source, "dest": _stage, "folder": folder}]

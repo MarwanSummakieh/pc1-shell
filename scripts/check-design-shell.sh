@@ -6,13 +6,13 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/pc1-design-shell.XXXXXX")"
 trap 'rm -rf -- "$work"' EXIT
 cp -a "$repo/shell" "$work/shell"
 rm -rf -- "$work/shell/.godot"
-rm -f -- "$work/shell/bin/mowser.gdextension"
+rm -f -- "$work/shell/bin/browser-engine.gdextension"
 export XDG_DATA_HOME="$work/data" XDG_CONFIG_HOME="$work/config" XDG_CACHE_HOME="$work/cache"
 export XDG_RUNTIME_DIR="$work/runtime"
-export MARWANOS_SHELL_WINDOWED=1 MARWANOS_SHELL_STATUS_DIR="$work/status"
-export MARWANOS_METADATA_HOME="$work/metadata" MARWANOS_HISTORY_HOME="$work/history"
-export MARWANOS_WINDOWS_HOME="$work/windows"
-unset MARWANOS_COMPOSITOR
+export PC1_SHELL_WINDOWED=1 PC1_SHELL_STATUS_DIR="$work/status"
+export PC1_METADATA_HOME="$work/metadata" PC1_HISTORY_HOME="$work/history"
+export PC1_WINDOWS_HOME="$work/windows"
+unset PC1_COMPOSITOR
 "${GODOT_BIN:-godot}" --headless --path "$work/shell" --editor --import --quit > "$work/import.log" 2>&1 || { cat "$work/import.log"; exit 1; }
 timeout 60 "${GODOT_BIN:-godot}" --headless --path "$work/shell" --script "$repo/tests/design_shell.gd" --audio-driver Dummy > "$work/check.log" 2>&1 || { cat "$work/check.log"; exit 1; }
 cat "$work/check.log"
@@ -22,7 +22,7 @@ if grep -qE 'SCRIPT ERROR|Parse Error|Failed to load script|FAIL:' "$work/import
 fi
 grep -q 'Design shell checks: 0 failure(s)' "$work/check.log"
 mkdir -p "$work/files"
-export MARWANOS_SHELL_FILES_HOME="$work/files"
+export PC1_SHELL_FILES_HOME="$work/files"
 timeout 60 "${GODOT_BIN:-godot}" --headless --path "$work/shell" --script "$repo/tests/files_design_shell.gd" --audio-driver Dummy > "$work/files.log" 2>&1 || { cat "$work/files.log"; exit 1; }
 cat "$work/files.log"
 ! grep -qE 'SCRIPT ERROR|Parse Error|Failed to load script|FAIL:' "$work/files.log"

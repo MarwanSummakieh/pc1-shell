@@ -5,10 +5,10 @@ set -euo pipefail
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 work="${PC1_TOOLS_BUILD_DIR:-/var/tmp/pc1-tools-build}"
-cache="${PC1_MOWSER_CACHE:-/var/tmp/mowser-build}"
+cache="${PC1_BROWSER_ENGINE_CACHE:-/var/tmp/browser-engine-build}"
 distribution="${PC1_CEF_DISTRIBUTION:-$cache/cef}"
 compiler="${PC1_COMPILER_IMAGE:?Set PC1_COMPILER_IMAGE to an image with gcc-c++ and make}"
-sdk="${PC1_SDK_IMAGE:-localhost/marwanos-godot-sdk:parse}"
+sdk="${PC1_SDK_IMAGE:-localhost/pc1-godot-sdk:parse}"
 mkdir -p "$work/payload/locales" "$work/project" "$work/out"
 
 payload_file() {
@@ -26,11 +26,11 @@ payload_file() {
 
 cp -a "$repo/shell/." "$work/project/"
 rm -rf -- "$work/project/.godot"
-podman run --rm --network=none -v "$cache:/cache:ro" -v "$repo/mowser:/src:ro" \
+podman run --rm --network=none -v "$cache:/cache:ro" -v "$repo/browser-engine:/src:ro" \
     -v "$work:/work" --entrypoint /bin/bash "$compiler" -c \
     'make -C /src CEF_ROOT=/cache/cef GODOT_CPP=/cache/godot-cpp OUT=/work/extension'
-install -m 0755 "$work/extension/libmowser.so" "$work/project/bin/libmowser.so"
-install -m 0755 "$work/extension/mowser-helper" "$work/payload/mowser-helper"
+install -m 0755 "$work/extension/libbrowser_engine.so" "$work/project/bin/libbrowser_engine.so"
+install -m 0755 "$work/extension/browser-engine-helper" "$work/payload/browser-engine-helper"
 install -m 0755 "$cache/cef/Release/libcef.so" "$work/payload/libcef.so"
 podman run --rm --network=none -v "$work:/work" --entrypoint /usr/bin/strip "$compiler" \
     --strip-unneeded /work/payload/libcef.so
@@ -40,11 +40,11 @@ for name in icudtl.dat resources.pak chrome_100_percent.pak chrome_200_percent.p
     payload_file "$distribution/Resources/$name" "$work/payload/$name" 0644
 done
 payload_file "$distribution/Resources/locales/en-US.pak" "$work/payload/locales/en-US.pak" 0644
-podman run --rm --network=none -v "$work:/work" -v "$work/payload:/usr/lib/marwanos/mowser:ro" \
+podman run --rm --network=none -v "$work:/work" -v "$work/payload:/usr/lib/pc1/browser-engine:ro" \
     --entrypoint /bin/bash "$sdk" -c \
-    '/godot/bin/godot --headless --path /work/project --import && /godot/bin/godot --headless --path /work/project --export-release Linux /work/out/marwanos-shell.x86_64'
-test -s "$work/out/libmowser.so"
-install -m 0755 "$work/out/marwanos-shell.x86_64" "$repo/out/pc1-tools-shell.x86_64"
-install -m 0755 "$work/out/libmowser.so" "$repo/out/libmowser.so"
+    '/godot/bin/godot --headless --path /work/project --import && /godot/bin/godot --headless --path /work/project --export-release Linux /work/out/pc1-shell.x86_64'
+test -s "$work/out/libbrowser_engine.so"
+install -m 0755 "$work/out/pc1-shell.x86_64" "$repo/out/pc1-tools-shell.x86_64"
+install -m 0755 "$work/out/libbrowser_engine.so" "$repo/out/libbrowser_engine.so"
 tar -C "$work/payload" -czf "$repo/out/pc1-browser-engine.tar.gz" .
 echo "Tools build ready in $repo/out"

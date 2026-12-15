@@ -17,11 +17,11 @@ var _screen: UsersScreen
 var _switching := false
 
 func _ready() -> void:
-	folder = OS.get_environment("MARWANOS_PROFILES_HOME")
+	folder = OS.get_environment("PC1_PROFILES_HOME")
 	if folder.is_empty():
 		var home := OS.get_environment("HOME")
-		folder = home.path_join(".local/share/marwanos/profiles") if not home.is_empty() else ProjectSettings.globalize_path("user://profiles")
-	OS.set_environment("MARWANOS_PROFILES_HOME", folder)
+		folder = _pc1_data(home, "profiles", "profiles") if not home.is_empty() else ProjectSettings.globalize_path("user://profiles")
+	OS.set_environment("PC1_PROFILES_HOME", folder)
 	reload()
 
 func reload() -> void:
@@ -47,12 +47,12 @@ func reload() -> void:
 		active = value.active
 	else:
 		var legacy := folder.get_base_dir().path_join("profile-name")
-		var name := FileAccess.get_file_as_string(legacy).strip_edges() if FileAccess.file_exists(legacy) else OS.get_environment("MARWANOS_DISPLAY_NAME")
+		var name := FileAccess.get_file_as_string(legacy).strip_edges() if FileAccess.file_exists(legacy) else OS.get_environment("PC1_DISPLAY_NAME")
 		users = [{"id": "owner", "name": name if not name.is_empty() else "Player", "color": COLORS[0]}]
 		active = "owner"
 		if not _save():
 			return
-	OS.set_environment("MARWANOS_PROFILE_ID", active)
+	OS.set_environment("PC1_PROFILE_ID", active)
 	available = true
 
 func _valid_id(value: String) -> bool:
@@ -150,8 +150,8 @@ func launch_error(entry: Dictionary) -> String:
 	return ""
 
 func helper_path() -> String:
-	var override := OS.get_environment("MARWANOS_PROFILES_HELPER")
-	return override if not override.is_empty() else "/usr/lib/marwanos/profiles.py"
+	var override := OS.get_environment("PC1_PROFILES_HELPER")
+	return override if not override.is_empty() else "/usr/lib/pc1/profiles.py"
 
 func select_user(key: String) -> bool:
 	if _switching or not available:
@@ -191,7 +191,7 @@ func select_user(key: String) -> bool:
 			active = previous
 			_switching = false
 			return false
-	OS.set_environment("MARWANOS_PROFILE_ID", active)
+	OS.set_environment("PC1_PROFILE_ID", active)
 	PlayHistory.set_profile()
 	Achievements.set_profile()
 	Browser.reset_for_user()
@@ -217,3 +217,12 @@ func _close() -> void:
 		screen.get_parent().remove_child(screen)
 		screen.queue_free()
 	closed.emit()
+
+
+## ~/.local/share/pc1/<name>, or the MarwanOS-era folder while only that exists.
+static func _pc1_data(home_dir: String, folder_name: String, legacy_name: String) -> String:
+	var pc1_dir := home_dir.path_join(".local/share/pc1").path_join(folder_name)
+	var legacy_dir := home_dir.path_join(".local/share/marwanos").path_join(legacy_name)
+	if DirAccess.dir_exists_absolute(legacy_dir) and not DirAccess.dir_exists_absolute(pc1_dir):
+		return legacy_dir
+	return pc1_dir

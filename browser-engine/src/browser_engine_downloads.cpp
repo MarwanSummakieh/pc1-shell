@@ -1,4 +1,4 @@
-#include "mowser_client.h"
+#include "browser_engine_client.h"
 
 #include <algorithm>
 #include <cerrno>
@@ -8,7 +8,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-namespace mowser {
+namespace browser_engine {
 
 void Client::remove_reservation(const Download &download) {
     struct stat st {};
@@ -108,4 +108,4 @@ void Client::OnDownloadUpdated(CefRefPtr<CefBrowser> browser,
         item->GetReceivedBytes(), item->GetTotalBytes(), state, detail);
 }
 
-}  // namespace mowser
+}  // namespace browser_engine

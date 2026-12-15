@@ -44,7 +44,7 @@ func _read_endpoint() -> void:
 	var runtime := OS.get_environment("XDG_RUNTIME_DIR")
 	if runtime.is_empty():
 		return
-	var path := runtime.path_join("marwanos/controller/endpoint.json")
+	var path := runtime.path_join("pc1/controller/endpoint.json")
 	if not FileAccess.file_exists(path):
 		return
 	var value = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -68,7 +68,7 @@ func _process(delta: float) -> void:
 		if _shell_ready:
 			var runtime := OS.get_environment("XDG_RUNTIME_DIR")
 			if not runtime.is_empty():
-				var directory := runtime.path_join("marwanos")
+				var directory := runtime.path_join("pc1")
 				DirAccess.make_dir_recursive_absolute(directory)
 				var marker := FileAccess.open(directory.path_join("shell.ready"), FileAccess.WRITE)
 				if marker != null:

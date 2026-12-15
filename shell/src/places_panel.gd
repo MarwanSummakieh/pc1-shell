@@ -34,14 +34,14 @@ signal became_active()
 ## that the drive a pane is inside has gone.
 signal mounts_changed(arrived: Array, departed: Array)
 
-## The desk and harness override, in the spirit of MARWANOS_SHELL_STORE_DIR:
+## The desk and harness override, in the spirit of PC1_SHELL_STORE_DIR:
 ## point it at any directory and the Home place browses that instead of $HOME.
 ## The Xvfb harness needs it because its container pins HOME to an empty
 ## tmpfs, and a file manager verified only against an empty folder is a file
 ## manager whose listing code has never run.
-const FILES_HOME_ENV := "MARWANOS_SHELL_FILES_HOME"
+const FILES_HOME_ENV := "PC1_SHELL_FILES_HOME"
 
-## Where removable media lands on the appliance. marwanos-usbmount mounts under
+## Where removable media lands on the appliance. pc1-usbmount mounts under
 ## /run/media/<user>/<label>, which is udisks2's own convention and therefore
 ## the one a desktop would use on the same stick; the user directory is
 ## enumerated rather than guessed from $USER because the shell does not get to
@@ -53,7 +53,7 @@ const FILES_HOME_ENV := "MARWANOS_SHELL_FILES_HOME"
 ## only the harness ever took, to reach a place the harness can already reach.
 const MEDIA_ROOT := "/run/media"
 
-## The folders tmpfiles.d guarantees inside Home (see 50-marwanos.conf). Listed
+## The folders tmpfiles.d guarantees inside Home (see 50-pc1.conf). Listed
 ## as places for the reason Dolphin lists them: they are where things land --
 ## the browser's downloads, a stick's films -- and reaching Downloads should not be two
 ## presses into a directory listing.

@@ -2,7 +2,7 @@
 
 #include <vector>
 
-// MOWSER -- the appliance's browser, which is an ENGINE AND NOTHING ELSE.
+// BROWSER_ENGINE -- the appliance's browser, which is an ENGINE AND NOTHING ELSE.
 //
 // WHAT THIS IS, stated once here because every file below assumes it. Chromium's
 // engine runs inside the shell's own process, renders off-screen into a buffer,
@@ -10,7 +10,7 @@
 // window, no tab strip, no address bar, no settings page and no menu -- not
 // hidden, not disabled: not built. Everything a person sees around a page is
 // drawn by the shell in the same theme as the rail, and everything they can do
-// to it is a method on MowserView that the shell decides to call.
+// to it is a method on BrowserEngineView that the shell decides to call.
 //
 // WHY THIS RATHER THAN A BROWSER IN KIOSK MODE, which this repo shipped for
 // about a day (see the Chromium headstone in shipped-apps). Kiosk mode is a
@@ -34,7 +34,7 @@
 // Ordinarily a CEF application re-executes its own binary with a --type= flag,
 // which requires calling CefExecuteProcess as the very first thing in main().
 // We do not own main() -- Godot does -- so that is not available, and doing it
-// late is not "less correct", it crashes. Hence mowser-helper: a separate
+// late is not "less correct", it crashes. Hence browser-engine-helper: a separate
 // executable whose entire body is CefExecuteProcess (see subprocess.cpp),
 // named to CefSettings::browser_subprocess_path. The alternative -- patching
 // Godot's main -- would fork the engine to avoid forking the browser.
@@ -80,22 +80,22 @@
 #include "include/cef_client.h"
 #include "include/cef_render_handler.h"
 
-namespace mowser {
+namespace browser_engine {
 
 // Where the image puts the engine's own files. Absolute because CEF resolves
 // none of these relative to anything useful, and a resource CEF cannot find is
 // a renderer that starts and shows a blank page with nothing in the journal.
-constexpr const char *kInstallRoot = "/usr/lib/marwanos/mowser";
+constexpr const char *kInstallRoot = "/usr/lib/pc1/browser-engine";
 
-// The desk/harness override, in the spirit of MARWANOS_SHELL_STATUS_DIR: point
-// it at an unpacked CEF distribution and mowser runs on a machine that has no
-// /usr/lib/marwanos at all. Nothing on the appliance sets it.
-constexpr const char *kInstallRootEnv = "MARWANOS_MOWSER_ROOT";
+// The desk/harness override, in the spirit of PC1_SHELL_STATUS_DIR: point
+// it at an unpacked CEF distribution and browser-engine runs on a machine that has no
+// /usr/lib/pc1 at all. Nothing on the appliance sets it.
+constexpr const char *kInstallRootEnv = "PC1_BROWSER_ENGINE_ROOT";
 
 // The harness's sandbox escape, honoured ONLY in a process running as root --
 // which the appliance's shell never is. See Runtime::ensure_started for why
 // that second condition is the one doing the work.
-constexpr const char *kNoSandboxEnv = "MARWANOS_MOWSER_NO_SANDBOX";
+constexpr const char *kNoSandboxEnv = "PC1_BROWSER_ENGINE_NO_SANDBOX";
 
 // Resolved install root -- the env override where set, kInstallRoot otherwise.
 std::string install_root();
@@ -147,4 +147,4 @@ public:
     static void shutdown();
 };
 
-}  // namespace mowser
+}  // namespace browser_engine

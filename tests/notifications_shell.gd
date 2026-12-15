@@ -14,9 +14,9 @@ func _run() -> void:
 	await process_frame
 	var inbox := root.get_node("Notifications")
 	var folder := "/tmp/pc1-notification-shell-%d" % OS.get_process_id()
-	DirAccess.make_dir_recursive_absolute(folder.path_join("marwanos"))
+	DirAccess.make_dir_recursive_absolute(folder.path_join("pc1"))
 	OS.set_environment("XDG_STATE_HOME", folder)
-	var file := FileAccess.open(folder.path_join("marwanos/notifications.json"), FileAccess.WRITE)
+	var file := FileAccess.open(folder.path_join("pc1/notifications.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify({"entries": [{"id": 1, "app": "FDM Controller", "summary": "Download complete", "body": "alpha.bin", "closed": false}]}))
 	file.close()
 	inbox._poll(false)
@@ -35,10 +35,10 @@ func _run() -> void:
 		if label.text == "Download complete":
 			found = true
 	_check(found, "notification history is controller accessible in Info")
-	DirAccess.remove_absolute(folder.path_join("marwanos/notifications.json"))
-	DirAccess.remove_absolute(folder.path_join("marwanos"))
+	DirAccess.remove_absolute(folder.path_join("pc1/notifications.json"))
+	DirAccess.remove_absolute(folder.path_join("pc1"))
 	DirAccess.remove_absolute(folder)
 	print("Notification shell checks: %d failure(s)" % failures)
-	if OS.get_environment("MARWANOS_NOTIFICATION_PREVIEW") == "1":
+	if OS.get_environment("PC1_NOTIFICATION_PREVIEW") == "1":
 		await create_timer(8).timeout
 	quit(0 if failures == 0 else 1)

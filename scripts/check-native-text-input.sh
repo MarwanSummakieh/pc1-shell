@@ -7,11 +7,11 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/pc1-native-text-input.XXXXXX")"
 trap 'rm -rf -- "$work"' EXIT
 cp -a "$repo/shell" "$work/shell"
 rm -rf -- "$work/shell/.godot"
-rm -f -- "$work/shell/bin/mowser.gdextension"
+rm -f -- "$work/shell/bin/browser-engine.gdextension"
 export XDG_DATA_HOME="$work/data" XDG_CONFIG_HOME="$work/config" XDG_CACHE_HOME="$work/cache"
 export XDG_RUNTIME_DIR="$work/runtime"
 mkdir -m 700 "$XDG_RUNTIME_DIR"
-export MARWANOS_SHELL_WINDOWED=1 LIBGL_ALWAYS_SOFTWARE=1
+export PC1_SHELL_WINDOWED=1 LIBGL_ALWAYS_SOFTWARE=1
 export GSETTINGS_BACKEND=memory GTK_USE_PORTAL=0 GDK_BACKEND=x11 NO_AT_BRIDGE=0
 export PC1_NATIVE_INPUT_LOG="$work/native-godot.log"
 godot_bin="${GODOT_BIN:-godot}"

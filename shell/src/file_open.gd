@@ -18,7 +18,7 @@ extends RefCounted
 ##      launch, no wait.
 ##   2. THE SHELL'S OWN BROWSER, for everything else it can render. A PDF, an
 ##      HTML file, a text file: these are documents a web engine draws, and
-##      this shell now CONTAINS one (see mowser/src/mowser.h). So opening one
+##      this shell now CONTAINS one (see browser-engine/src/browser_engine.h). So opening one
 ##      is not launching an application -- it is a screen, like the picture
 ##      viewer above it, and it cannot be "not installed".
 ##   3. THE MANAGED WINDOWS INSTALLER, for EXE and MSI files. It opens the
@@ -41,7 +41,7 @@ const IMAGE_EXTENSIONS := ["png", "jpg", "jpeg", "webp", "bmp", "svg"]
 const WINDOWS_INSTALLER_EXTENSIONS := ["exe", "msi"]
 
 ## Everything else, by handler. The application id is the desktop-entry id --
-## what marwanos-appscan reports and what appctl installs -- because that is
+## what pc1-appscan reports and what appctl installs -- because that is
 ## what "is it actually here" is answered against.
 ##
 ## MEDIA HAS NO HANDLER ANY MORE, and the absence is a decision with a date on

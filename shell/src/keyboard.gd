@@ -342,10 +342,10 @@ func _input(event: InputEvent) -> void:
 	if floating_window:
 		# Input.parse_input_event also visits native child windows. Broker input
 		# forwarded from the main viewport must navigate this window only once.
-		if event.get_meta("marwanos_keyboard_input", false):
+		if event.get_meta("pc1_keyboard_input", false):
 			viewport.set_input_as_handled()
 			return
-		event.set_meta("marwanos_keyboard_input", true)
+		event.set_meta("pc1_keyboard_input", true)
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		_dragging = false
 	if event is InputEventMouseMotion and _dragging:

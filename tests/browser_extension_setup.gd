@@ -12,7 +12,7 @@ func _run() -> void:
 		for event in InputMap.action_get_events(mapped_action):
 			if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 				InputMap.action_erase_event(mapped_action, event)
-	var view: Control = ClassDB.instantiate("MowserView")
+	var view: Control = ClassDB.instantiate("BrowserEngineView")
 	view.size = Vector2(800, 600)
 	var path := OS.get_environment("PC1_EXTENSION_FIXTURE_PATH")
 	var accepted: bool = view.set_extension_paths(PackedStringArray([path]))

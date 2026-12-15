@@ -114,7 +114,7 @@ var _layout_queued := false
 
 func _ready() -> void:
 	# The error mode branches before anything else in this file runs, and that
-	# ordering is the whole point rather than a style choice. marwanos-session
+	# ordering is the whole point rather than a style choice. pc1-session
 	# starts this binary in error mode precisely because the normal path crashed
 	# five times in sixty seconds -- so the frame it draws must not touch the
 	# catalogue, the cards, the launcher or the rail, any one of which could be
@@ -208,7 +208,7 @@ func _ready() -> void:
 	# looking dead.
 	_ensure_focus()
 	ControllerRouter.mark_shell_ready()
-	if OS.get_environment("MARWANOS_SHELL_WINDOWED").is_empty():
+	if OS.get_environment("PC1_SHELL_WINDOWED").is_empty():
 		Profiles.open.call_deferred(true)
 
 

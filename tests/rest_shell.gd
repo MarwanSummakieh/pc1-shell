@@ -53,7 +53,7 @@ func _run() -> void:
 	check(not is_instance_valid(rest), "PS wakes and removes the rest input shield")
 	check(scene._bar_row.visible == dock_was_visible, "wake press is consumed before the Home dock")
 	check(Engine.max_fps == previous_fps, "wake restores the previous rendering rate")
-	var state_path: String = OS.get_environment("XDG_RUNTIME_DIR").path_join("marwanos/rest-display.json")
+	var state_path: String = OS.get_environment("XDG_RUNTIME_DIR").path_join("pc1/rest-display.json")
 	check(not FileAccess.file_exists(state_path), "wake clears successful display recovery state")
 
 	rest = fixture.new()

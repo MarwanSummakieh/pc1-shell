@@ -43,10 +43,10 @@ def main():
         environment = dict(os.environ, PC1_NATIVE_INPUT_CHECK=str(directory),
                            XDG_RUNTIME_DIR=str(directory / "runtime"),
                            XDG_DATA_HOME=str(directory / "data"), XDG_CONFIG_HOME=str(directory / "config"),
-                           XDG_CACHE_HOME=str(directory / "cache"), MARWANOS_SHELL_WINDOWED="1",
-                           MARWANOS_COMPOSITOR="x11", MARWANOS_TEXT_INPUT_HELPER=str(repo / "os/files/usr/lib/marwanos/text_input.py"),
-                           MARWANOS_SHELL_STATUS_DIR=str(directory / "status"),
-                           MARWANOS_SHELL_FILES_HOME=str(directory), MARWANOS_WINDOWS_HOME=str(directory / "windows"))
+                           XDG_CACHE_HOME=str(directory / "cache"), PC1_SHELL_WINDOWED="1",
+                           PC1_COMPOSITOR="x11", PC1_TEXT_INPUT_HELPER=str(repo / "os/files/usr/lib/pc1/text_input.py"),
+                           PC1_SHELL_STATUS_DIR=str(directory / "status"),
+                           PC1_SHELL_FILES_HOME=str(directory), PC1_WINDOWS_HOME=str(directory / "windows"))
         Path(environment["XDG_RUNTIME_DIR"]).mkdir(mode=0o700)
         state = {}
 

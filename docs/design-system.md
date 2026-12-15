@@ -1,6 +1,6 @@
-# MarwanOS design guidelines
+# PC1 design guidelines
 
-Use this system for MarwanOS and products added to it. The visual foundation is a PS5-inspired console interface with dark charcoal surfaces and Scandinavian simplicity. Prioritise the user's task, clear controller focus, readable content and quick response.
+Use this system for PC1 and products added to it. The visual foundation is a PS5-inspired console interface with dark charcoal surfaces and Scandinavian simplicity. Prioritise the user's task, clear controller focus, readable content and quick response.
 
 ## Shared visual language
 
@@ -65,7 +65,7 @@ These numbers are reference measurements, not a fixed-width frame. When width is
 
 The active user's display name belongs at the top. Read it from the active profile, with a session-user fallback until the profile flow exists. An avatar is optional. Store accounts remain distinct from the operating-system identity.
 
-Use one main navigation structure with predictable destinations. MarwanOS includes Home, Stores, Browser, Files, Downloads, Audio, Settings and Power; Install remains available while it is a required independent flow. New products may use fewer destinations. Do not copy every destination into every product.
+Use one main navigation structure with predictable destinations. PC1 includes Home, Stores, Browser, Files, Downloads, Audio, Settings and Power; Install remains available while it is a required independent flow. New products may use fewer destinations. Do not copy every destination into every product.
 
 System commands belong in an attached sidebar or bottom bar. Contextual actions open an edge-attached sidebar. Avoid floating panels containing oversized buttons. Show the active page with a subtle fill or edge marker, and controller focus with an outline; these represent different states.
 
@@ -148,7 +148,7 @@ Godot products reuse `shell/src/tv_theme.gd`, `console_button.gd`, `edge_panel.g
 
 For each added product, document its main task, primary action, entry point, Back destination, content sizing rule and loading/error/empty states. Use the shared palette and control states, then apply the product's identity through its name, artwork and content. Add navigation destinations only when they lead to a working surface.
 
-Run `scripts/check-design-shell.sh` for the native home, attached Options menu, Stores bounds and focus restoration. Its optional `MARWANOS_DESIGN_ART` directory accepts real game artwork for local review; generated review fixtures are not shipped with the product.
+Run `scripts/check-design-shell.sh` for the native home, attached Options menu, Stores bounds and focus restoration. Its optional `PC1_DESIGN_ART` directory accepts real game artwork for local review; generated review fixtures are not shipped with the product.
 
 Before adding a product or surface, verify its primary task, navigation entry/exit, controller focus restoration, loading/error states, narrow and ultrawide layouts, contrast, artwork handling and reduced-motion behaviour. Use actual product content in review captures. Keep any native-runtime limitation explicit in the handoff.
 

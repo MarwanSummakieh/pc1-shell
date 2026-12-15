@@ -5,12 +5,12 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/pc1-steam-pane-check.XXXXXX")"
 trap 'rm -rf -- "$work"' EXIT
 cp -a "$repo/shell" "$work/shell"
 rm -rf -- "$work/shell/.godot"
-rm -f -- "$work/shell/bin/mowser.gdextension"
+rm -f -- "$work/shell/bin/browser-engine.gdextension"
 export XDG_DATA_HOME="$work/data" XDG_CONFIG_HOME="$work/config" XDG_CACHE_HOME="$work/cache"
-export XDG_RUNTIME_DIR="$work/runtime" MARWANOS_SHELL_WINDOWED=1
+export XDG_RUNTIME_DIR="$work/runtime" PC1_SHELL_WINDOWED=1
 export HOME="$work/home"
 mkdir -p "$XDG_RUNTIME_DIR" "$HOME"
-unset MARWANOS_COMPOSITOR MARWANOS_STEAM_EMBED MARWANOS_STEAM_EMBED_HELPER
+unset PC1_COMPOSITOR PC1_STEAM_EMBED PC1_STEAM_EMBED_HELPER
 xvfb-run -a python3 "$repo/tests/steam_embed_native.py"
 "${GODOT_BIN:-godot}" --headless --path "$work/shell" --import > "$work/import.log" 2>&1
 "${GODOT_BIN:-godot}" --headless --path "$work/shell" --script "$repo/tests/steam_embed_shell.gd" \

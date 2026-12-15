@@ -5,9 +5,9 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/pc1-geometry-check.XXXXXX")"
 trap 'rm -rf -- "$work"' EXIT
 cp -a "$repo/shell" "$work/shell"
 rm -rf -- "$work/shell/.godot"
-rm -f -- "$work/shell/bin/mowser.gdextension"
+rm -f -- "$work/shell/bin/browser-engine.gdextension"
 export XDG_DATA_HOME="$work/data" XDG_CONFIG_HOME="$work/config" XDG_CACHE_HOME="$work/cache"
-export MARWANOS_SHELL_WINDOWED=1
+export PC1_SHELL_WINDOWED=1
 "${GODOT_BIN:-godot}" --headless --path "$work/shell" --import > "$work/import.log" 2>&1
 xvfb-run -a -e "$work/xvfb.log" -s '-screen 0 1920x1080x24 -nolisten tcp' \
     "${GODOT_BIN:-godot}" --path "$work/shell" --script "$repo/tests/window_geometry.gd" \

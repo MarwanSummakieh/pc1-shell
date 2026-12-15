@@ -7,7 +7,7 @@ import tempfile
 from Xlib import X, display
 
 spec = importlib.util.spec_from_file_location('steam_embed', Path(__file__).resolve().parents[1] /
-    'os/files/usr/lib/marwanos/steam_embed.py')
+    'os/files/usr/lib/pc1/steam_embed.py')
 embed = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(embed)
 client = display.Display()

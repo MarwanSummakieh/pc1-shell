@@ -6,11 +6,11 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/pc1-keyboard-preview.XXXXXX")"
 trap 'rm -rf -- "$work"' EXIT
 cp -a "$repo/shell" "$work/shell"
 rm -rf -- "$work/shell/.godot"
-rm -f -- "$work/shell/bin/mowser.gdextension"
+rm -f -- "$work/shell/bin/browser-engine.gdextension"
 mkdir -p "$work/home/Downloads" "$work/home/Pictures"
 printf 'Preview document\n' > "$work/home/Downloads/readme.txt"
-export MARWANOS_SHELL_FILES_HOME="$work/home"
-export MARWANOS_SHELL_WINDOWED=1
+export PC1_SHELL_FILES_HOME="$work/home"
+export PC1_SHELL_WINDOWED=1
 export XDG_DATA_HOME="$work/data" XDG_CONFIG_HOME="$work/config" XDG_CACHE_HOME="$work/cache"
 export LIBGL_ALWAYS_SOFTWARE=1
 export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json

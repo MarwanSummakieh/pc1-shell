@@ -35,7 +35,7 @@ func _run() -> void:
 	root.content_scale_size = Vector2i.ZERO
 	root.size = Vector2i(1600, 900)
 	var fixture := OS.get_environment("PC1_EXTENSION_FIXTURE_PATH")
-	var config: Control = ClassDB.instantiate("MowserView")
+	var config: Control = ClassDB.instantiate("BrowserEngineView")
 	check(config.set_extension_paths(PackedStringArray([fixture])), "controller fixture registers")
 	config.free()
 	web = load("res://src/browser_screen.gd").new()

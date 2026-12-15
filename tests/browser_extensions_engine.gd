@@ -10,11 +10,11 @@ func _initialize() -> void:
 
 func _run() -> void:
 	expected = OS.get_environment("PC1_EXTENSION_EXPECTED_TITLE")
-	if not ClassDB.class_exists("MowserView"):
-		push_error("MowserView missing from extension engine test")
+	if not ClassDB.class_exists("BrowserEngineView"):
+		push_error("BrowserEngineView missing from extension engine test")
 		quit(1)
 		return
-	view = ClassDB.instantiate("MowserView")
+	view = ClassDB.instantiate("BrowserEngineView")
 	view.size = Vector2(1000, 700)
 	var accepted: bool = view.set_extension_paths(Extensions.enabled_paths())
 	if OS.get_environment("PC1_EXTENSION_EXPECT_REJECTED") == "1":

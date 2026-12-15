@@ -183,7 +183,7 @@ class Host:
             self.attach(candidate)
             return
         if self.starter is None or self.starter.poll() is not None:
-            self.starter = subprocess.Popen(["/usr/lib/marwanos/steamctl", "signin"])
+            self.starter = subprocess.Popen(["/usr/lib/pc1/steamctl", "signin"])
         self.phase, self.detail = "loading", ""
         self.deadline = time.monotonic() + 120
 
@@ -242,7 +242,7 @@ class Host:
         if command == "stop":
             self.host.unmap()
             self.detach()
-            subprocess.Popen(["/usr/lib/marwanos/steamctl", "stop"])
+            subprocess.Popen(["/usr/lib/pc1/steamctl", "stop"])
             self.phase = "idle"
         if self.steam is not None and not self.alive(self.steam):
             self.steam = None
@@ -336,7 +336,7 @@ def main():
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--shell-pid", type=int, required=True)
     args = parser.parse_args()
-    if os.environ.get("MARWANOS_COMPOSITOR") != "x11":
+    if os.environ.get("PC1_COMPOSITOR") != "x11":
         parser.error("native Steam hosting requires the Xorg session")
     args.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     Host(args.directory, args.shell_pid).run()

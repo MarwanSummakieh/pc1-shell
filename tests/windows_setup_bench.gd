@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## Optional real FDM acceptance on the physical bench. Run with an isolated
-## MARWANOS_WINDOWS_HOME, the real helper/bridge, and the bench's DISPLAY.
+## PC1_WINDOWS_HOME, the real helper/bridge, and the bench's DISPLAY.
 var installs: Node
 var wizard: Control
 var evidence := ""

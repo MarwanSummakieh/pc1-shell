@@ -58,7 +58,7 @@ func show_toolbar() -> void:
 	var panel := panel_rect(Rect2i(DisplayServer.screen_get_position(), DisplayServer.screen_get_size()))
 	var desired := Vector2i(panel.size.x, HEIGHT)
 	position = panel.position
-	var external := OS.get_environment("MARWANOS_COMPOSITOR") != "x11"
+	var external := OS.get_environment("PC1_COMPOSITOR") != "x11"
 	size = Vector2i.ONE if external else desired
 	show()
 	if external:

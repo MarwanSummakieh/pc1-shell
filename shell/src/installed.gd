@@ -4,8 +4,8 @@ extends Node
 ## WHAT IS INSTALLED, read from what the system says.
 ##
 ## This is what replaced catalogue.gd's twelve placeholders. Same contract as
-## the status seam next door: marwanos-appscan enumerates desktop entries the
-## way a desktop's app launcher does and writes /run/marwanos/apps.tsv; this
+## the status seam next door: pc1-appscan enumerates desktop entries the
+## way a desktop's app launcher does and writes /run/pc1/apps.tsv; this
 ## autoload polls the file and hands the home rail a list. The shell walks no
 ## directories and parses no desktop entries -- it is a renderer.
 ##
@@ -31,11 +31,11 @@ signal apps_changed(apps: Array)
 ## tmpfs costs nothing.
 const POLL_SECONDS := 0.5
 
-const APPS_FILE := "/run/marwanos/apps.tsv"
+const APPS_FILE := "/run/pc1/apps.tsv"
 
 ## The desk-run lever, shared with the status seam so one directory of fixtures
 ## drives every file the shell reads. Nothing on the appliance sets it.
-const STATUS_DIR_ENV := "MARWANOS_SHELL_STATUS_DIR"
+const STATUS_DIR_ENV := "PC1_SHELL_STATUS_DIR"
 
 ## Number of tab-separated fields in a record: id, name, comment, icon, exec,
 ## state. A line with fewer is malformed and skipped rather than guessed at.
@@ -66,7 +66,7 @@ const PENDING_SUBTITLES := {
 	"waiting-network": "Waiting for a network before installing",
 	"no-network": "No network found -- will install once there is one",
 	"no-space": "Not enough free space on the drive to install this",
-	"failed": "Install failed -- journalctl -t marwanos-install has the story",
+	"failed": "Install failed -- journalctl -t pc1-install has the story",
 	"unknown": "Installing",
 }
 

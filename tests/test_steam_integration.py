@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-PATH = Path(__file__).resolve().parents[1] / "os/files/usr/lib/marwanos/steamctl"
+PATH = Path(__file__).resolve().parents[1] / "os/files/usr/lib/pc1/steamctl"
 SPEC = importlib.util.spec_from_loader("steamctl", importlib.machinery.SourceFileLoader("steamctl", str(PATH)))
 steam = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(steam)
@@ -18,8 +18,8 @@ class SteamIntegrationTests(unittest.TestCase):
         for action in (["signin"], ["background"], ["launch", "42"]):
             for client in (["steam"], ["flatpak", "run", "com.valvesoftware.Steam"]):
                 with self.subTest(action=action, client=client), patch.dict(os.environ, {
-                    "MARWANOS_PROFILE_ID": "user-" + "a" * 32,
-                    "MARWANOS_PROFILES_HELPER": "/nonexistent/profiles.py",
+                    "PC1_PROFILE_ID": "user-" + "a" * 32,
+                    "PC1_PROFILES_HELPER": "/nonexistent/profiles.py",
                 }), patch.object(steam.sys, "argv", [str(PATH), *action]), patch.object(
                     steam, "command", side_effect=lambda args: [*client, *args]
                 ), patch.object(steam.os, "execvp") as execute:

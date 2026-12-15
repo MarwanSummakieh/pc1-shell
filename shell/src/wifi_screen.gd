@@ -4,7 +4,7 @@ extends Control
 ##
 ## The first screen in this shell that CHANGES something. Everything it changes
 ## goes through Wifi (the seam), which writes a request file that
-## marwanos-wifi acts on -- see wifi.gd's header for why the shell still does
+## pc1-wifi acts on -- see wifi.gd's header for why the shell still does
 ## not touch NetworkManager itself.
 ##
 ## THE STATES THIS HAS TO RENDER ARE THE POINT, not the list. On this hardware

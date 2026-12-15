@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Drive the MarwanOS shell invisibly under Xvfb and print its logs, so a UI
+# Drive the PC1 shell invisibly under Xvfb and print its logs, so a UI
 # flow can be asserted without touching the desktop the user is sitting at.
 #
 #   wsl -d FedoraLinux-43 -u root -e bash scripts/xvfb-shell-verify.sh Up Return Return
@@ -34,15 +34,15 @@
 #
 # Environment:
 #   STATUS_DIR   directory of status-file fixtures, mounted read-only and
-#                pointed at by MARWANOS_SHELL_STATUS_DIR -- same seam and same
+#                pointed at by PC1_SHELL_STATUS_DIR -- same seam and same
 #                file formats as run-shell-wsl.sh. Without it the shell makes
 #                no claims about network or apps. Everything the shell reads out
-#                of /run/marwanos lives here: netcheck's answer, apps.tsv, and
+#                of /run/pc1 lives here: netcheck's answer, apps.tsv, and
 #                gameart.tsv (the Steam artwork table -- one env lever for one
 #                directory, which is why the artwork seam deliberately did not
 #                get an override of its own).
 #   STORE_DIR    the artwork and metadata cache, mounted read-only and pointed
-#                at by MARWANOS_SHELL_STORE_DIR -- the /var/marwanos/store tree:
+#                at by PC1_SHELL_STORE_DIR -- the /var/pc1/store tree:
 #                icons/<app-id>.png and meta/steam.<appid>.json. Without it a
 #                store page draws its fallback glyph and the details panel has
 #                no description from Steam to show.
@@ -53,10 +53,10 @@
 #                2026-08-12 rebuild (ADR 0010). What replaced it is STEAM_DIR
 #                below.
 #   STEAM_DIR    the in-shell Steam client's whole seam, mounted read-only and
-#                pointed at by MARWANOS_SHELL_STEAM_DIR. ONE directory holding
+#                pointed at by PC1_SHELL_STEAM_DIR. ONE directory holding
 #                everything by basename, which is not tidiness: the seam spans
-#                /run/marwanos (steam.state, steam.downloads.json) AND
-#                /var/marwanos/steam (account.json, library.json, signin.json,
+#                /run/pc1 (steam.state, steam.downloads.json) AND
+#                /var/pc1/steam (account.json, library.json, signin.json,
 #                qr.png, art/<appid>.jpg), so neither of the existing levers
 #                could have covered it and two would have meant keeping two
 #                fixtures in step by hand. Requests land here as steam.request.
@@ -73,7 +73,7 @@
 #                apps.tsv without com.valvesoftware.Steam marked installed
 #                correctly draws the first-boot page no matter what is here.
 #   FILES_DIR    directory of file-manager fixtures, mounted at /files and
-#                pointed at by MARWANOS_SHELL_FILES_HOME, so the files
+#                pointed at by PC1_SHELL_FILES_HOME, so the files
 #                screen's Home place browses it. Read-write, unlike
 #                STATUS_DIR: status files are root-written truth the shell
 #                must not touch, and this is a sandbox home whose whole point
@@ -94,11 +94,11 @@
 #                puts a `<id>.wanted` file next to the state, which is the whole
 #                mechanism under test, so a read-only mount would fail the press
 #                rather than prove it. The destination is XDG_RUNTIME_DIR's
-#                marwanos/services, a tmpfs podman makes at start, so the files
+#                pc1/services, a tmpfs podman makes at start, so the files
 #                go in with podman cp once the container is up.
 #
 #                To assert a press landed, read the wish back out afterwards:
-#                  podman exec marwanos-verify-99 cat /godothome/marwanos/services/steam.wanted
+#                  podman exec pc1-verify-99 cat /godothome/pc1/services/steam.wanted
 #   MEDIA_DIR    fake drives, bind-mounted straight over /run/media (which is
 #                a tmpfs in the container, so the real path is writable and
 #                needs no override in the shell). Same two-level shape as the
@@ -109,9 +109,9 @@
 #                Read-write, so a directory created or deleted DURING a run
 #                exercises the live mount poll: mkdir one between two numeric
 #                sleep arguments and assert on "files: drive appeared at".
-#   DEVMODE      set to 1 to run the shell as if /var/marwanos/devmode were
+#   DEVMODE      set to 1 to run the shell as if /var/pc1/devmode were
 #                present, which is what puts the Terminal row on the settings
-#                screen (MARWANOS_SHELL_DEVMODE -- see catalogue.gd). Without
+#                screen (PC1_SHELL_DEVMODE -- see catalogue.gd). Without
 #                it the settings screen is the shipped machine's, one row
 #                shorter, which is the state most assertions should be made
 #                against. Pressing A on the row inside this harness launches
@@ -147,13 +147,13 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RUNTIME_IMAGE="${RUNTIME_IMAGE:-ghcr.io/marwansummakieh/marwanos:latest}"
-EXPORT_IMAGE="${EXPORT_IMAGE:-marwanos-shell-export:verify}"
-BIN_OUT="${BIN_OUT:-/var/tmp/marwanos-shell-verify}"
+EXPORT_IMAGE="${EXPORT_IMAGE:-pc1-shell-export:verify}"
+BIN_OUT="${BIN_OUT:-/var/tmp/pc1-shell-verify}"
 DISP="${DISP:-:99}"
 KEY_DELAY="${KEY_DELAY:-1}"
 SETTLE="${SETTLE:-3}"
-CTR="marwanos-verify-${DISP#:}"
-BUILD_LOG="/tmp/marwanos-verify-build.log"
+CTR="pc1-verify-${DISP#:}"
+BUILD_LOG="/tmp/pc1-verify-build.log"
 
 # stdout is reserved for the container logs; everything human goes here.
 say() { echo "==> $*" >&2; }
@@ -188,7 +188,7 @@ podman build \
 
 say "Extracting the binary"
 cid="$(podman create "$EXPORT_IMAGE" /bin/true)"
-podman cp "${cid}:/out/usr/lib/marwanos/shell/marwanos-shell" "$BIN_OUT"
+podman cp "${cid}:/out/usr/lib/pc1/shell/pc1-shell" "$BIN_OUT"
 podman rm -f "$cid" >/dev/null
 chmod 0755 "$BIN_OUT"
 
@@ -196,22 +196,22 @@ say "Xvfb on $DISP (TCP only -- WSLg owns /tmp/.X11-unix)"
 pkill -f "Xvfb $DISP" 2>/dev/null || true
 sleep 1
 Xvfb "$DISP" -screen 0 1920x1080x24 -nolisten unix -listen tcp -ac \
-    >/tmp/marwanos-verify-xvfb.log 2>&1 &
+    >/tmp/pc1-verify-xvfb.log 2>&1 &
 XVFB_PID=$!
 trap 'podman rm -f "$CTR" >/dev/null 2>&1 || true; kill "$XVFB_PID" 2>/dev/null || true' EXIT
 sleep 2
 
 STATUS_ARGS=()
 if [[ -n "${STATUS_DIR:-}" ]]; then
-    STATUS_ARGS=(-e MARWANOS_SHELL_STATUS_DIR=/status -v "${STATUS_DIR}:/status:ro")
+    STATUS_ARGS=(-e PC1_SHELL_STATUS_DIR=/status -v "${STATUS_DIR}:/status:ro")
 fi
 
 STORE_ARGS=()
 if [[ -n "${STORE_DIR:-}" ]]; then
     # Read-only for STATUS_DIR's reason: this tree is root-written truth on the
-    # appliance (marwanos-steam owns it) and the shell only ever reads it, so
+    # appliance (pc1-steam owns it) and the shell only ever reads it, so
     # a fixture the shell could write to would be a fixture that proves less.
-    STORE_ARGS=(-e MARWANOS_SHELL_STORE_DIR=/store -v "${STORE_DIR}:/store:ro")
+    STORE_ARGS=(-e PC1_SHELL_STORE_DIR=/store -v "${STORE_DIR}:/store:ro")
 fi
 
 STEAM_ARGS=()
@@ -223,12 +223,12 @@ if [[ -n "${STEAM_DIR:-}" ]]; then
     # feature being broken, and is exactly what the harness exists to tell
     # apart. Reading steam.request back out is also how a test asserts that a
     # press asked for the right thing.
-    STEAM_ARGS=(-e MARWANOS_SHELL_STEAM_DIR=/steam -v "${STEAM_DIR}:/steam:rw")
+    STEAM_ARGS=(-e PC1_SHELL_STEAM_DIR=/steam -v "${STEAM_DIR}:/steam:rw")
 fi
 
 FILES_ARGS=()
 if [[ -n "${FILES_DIR:-}" ]]; then
-    FILES_ARGS=(-e MARWANOS_SHELL_FILES_HOME=/files -v "${FILES_DIR}:/files:rw")
+    FILES_ARGS=(-e PC1_SHELL_FILES_HOME=/files -v "${FILES_DIR}:/files:rw")
 fi
 
 # An environment variable rather than a touched file, because the real flag
@@ -236,7 +236,7 @@ fi
 # be something only whoever STARTS the shell can set. See catalogue.gd.
 DEVMODE_ARGS=()
 if [[ -n "${DEVMODE:-}" && "${DEVMODE}" != "0" ]]; then
-    DEVMODE_ARGS=(-e MARWANOS_SHELL_DEVMODE=1)
+    DEVMODE_ARGS=(-e PC1_SHELL_DEVMODE=1)
 fi
 
 MEDIA_ARGS=()
@@ -257,7 +257,7 @@ podman run -d --name "$CTR" \
     -e DISPLAY="127.0.0.1${DISP}" \
     -e HOME=/godothome \
     -e XDG_RUNTIME_DIR=/godothome \
-    -e MARWANOS_SHELL_WINDOWED=1 \
+    -e PC1_SHELL_WINDOWED=1 \
     "${STATUS_ARGS[@]}" \
     "${STORE_ARGS[@]}" \
     "${STEAM_ARGS[@]}" \
@@ -265,8 +265,8 @@ podman run -d --name "$CTR" \
     "${MEDIA_ARGS[@]}" \
     "${DEVMODE_ARGS[@]}" \
     --tmpfs /godothome:rw,mode=1777 \
-    -v "${BIN_OUT}:/usr/lib/marwanos/shell/marwanos-shell:ro" \
-    --entrypoint /usr/lib/marwanos/shell/marwanos-shell \
+    -v "${BIN_OUT}:/usr/lib/pc1/shell/pc1-shell:ro" \
+    --entrypoint /usr/lib/pc1/shell/pc1-shell \
     "$RUNTIME_IMAGE" \
     --rendering-method gl_compatibility --audio-driver Dummy --max-fps 30 \
     >/dev/null || die "container did not start"
@@ -275,12 +275,12 @@ podman run -d --name "$CTR" \
 # seam already sees it and no row has to be watched changing its mind.
 if [[ -n "${SERVICES_DIR:-}" ]]; then
     say "Seeding the services seam from $SERVICES_DIR"
-    podman exec "$CTR" mkdir -p /godothome/marwanos/services \
+    podman exec "$CTR" mkdir -p /godothome/pc1/services \
         || die "could not create the services seam inside the container"
     seeded=0
     for f in "$SERVICES_DIR"/*; do
         [[ -f "$f" ]] || continue
-        podman cp "$f" "${CTR}:/godothome/marwanos/services/$(basename "$f")" \
+        podman cp "$f" "${CTR}:/godothome/pc1/services/$(basename "$f")" \
             || die "could not copy $(basename "$f") into the services seam"
         seeded=$(( seeded + 1 ))
     done
@@ -292,7 +292,7 @@ say "Waiting for the shell window"
 export DISPLAY="127.0.0.1${DISP}"
 win=""
 for _ in $(seq 1 30); do
-    win="$(xdotool search --name 'MarwanOS Shell' 2>/dev/null | head -1)" || true
+    win="$(xdotool search --name 'PC1 Shell' 2>/dev/null | head -1)" || true
     [[ -n "$win" ]] && break
     sleep 1
 done

@@ -248,7 +248,7 @@ func _run(entry: Dictionary) -> void:
 ## half failed rather than leaving a black screen to interpret.
 ##
 ## No stdout capture: the child inherits this process's descriptors, which
-## marwanos-session has already pointed at systemd-cat, so the app's own output
+## pc1-session has already pointed at systemd-cat, so the app's own output
 ## lands in the journal under the session's tag for free.
 ## ============================================================================
 
@@ -291,7 +291,7 @@ func _spawn(exec: Array) -> void:
 		args.append(word)
 	# Windows helpers scope their saves; Steam keeps the shared console session. Ordinary
 	# Linux games receive a private HOME while their installed binaries stay put.
-	if PlayHistory.is_game(Metadata.enrich(_current)) and not str(_current.get("id", "")).begins_with(HANDOFF_PREFIX) and not program in ["/usr/lib/marwanos/steamctl", "/usr/lib/marwanos/windows/manager.py", "/usr/lib/marwanos/winrun"] and OS.has_feature("linux"):
+	if PlayHistory.is_game(Metadata.enrich(_current)) and not str(_current.get("id", "")).begins_with(HANDOFF_PREFIX) and not program in ["/usr/lib/pc1/steamctl", "/usr/lib/pc1/windows/manager.py", "/usr/lib/pc1/winrun"] and OS.has_feature("linux"):
 		args = PackedStringArray([Profiles.helper_path(), "run", Profiles.active, "--", program]) + args
 		program = "/usr/bin/python3"
 
@@ -407,7 +407,7 @@ var _watched_seconds := 0.0
 ## button that comes back.
 ## ============================================================================
 
-## The id prefix marwanos-appscan gives a Steam library game. The same string
+## The id prefix pc1-appscan gives a Steam library game. The same string
 ## tile.gd and shell_root test, and the same reason it is a prefix rather than a
 ## column: the id IS the fact.
 const HANDOFF_PREFIX := "steam."
@@ -792,7 +792,7 @@ func close_current() -> void:
 
 
 func _close_steam() -> void:
-	_steam_stop_pid = OS.create_process("/usr/lib/marwanos/steamctl", ["stop"])
+	_steam_stop_pid = OS.create_process("/usr/lib/pc1/steamctl", ["stop"])
 	if _steam_stop_pid <= 0:
 		ShellLog.error("Steam could not close; keeping its launch tracked")
 		return

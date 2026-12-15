@@ -29,7 +29,7 @@ func press(viewport: SubViewport, action: String) -> void:
 	await frames(2)
 
 func capture(viewport: SubViewport, caption: String) -> void:
-	var directory := OS.get_environment("MARWANOS_FILES_CAPTURE")
+	var directory := OS.get_environment("PC1_FILES_CAPTURE")
 	if directory.is_empty() or DisplayServer.get_name() == "headless":
 		return
 	RenderingServer.force_draw(false)
@@ -37,16 +37,16 @@ func capture(viewport: SubViewport, caption: String) -> void:
 	viewport.get_texture().get_image().save_png(directory.path_join(caption + ".png"))
 
 func _run() -> void:
-	fixture = OS.get_environment("MARWANOS_SHELL_FILES_HOME")
+	fixture = OS.get_environment("PC1_SHELL_FILES_HOME")
 	if fixture.is_empty():
-		push_error("Set MARWANOS_SHELL_FILES_HOME to an isolated fixture directory")
+		push_error("Set PC1_SHELL_FILES_HOME to an isolated fixture directory")
 		quit(1)
 		return
 	for folder in ["Downloads", "Pictures", "Videos", "Music", "Projects"]:
 		DirAccess.make_dir_recursive_absolute(fixture.path_join(folder))
-	for caption in ["MarwanOS release notes.txt", "Controller layout.pdf", "Library backup.zip", "Setup.exe", "Weekend playlist.m3u", "A long filename that must keep its identity when the window gets narrow.txt"]:
+	for caption in ["PC1 release notes.txt", "Controller layout.pdf", "Library backup.zip", "Setup.exe", "Weekend playlist.m3u", "A long filename that must keep its identity when the window gets narrow.txt"]:
 		var file := FileAccess.open(fixture.path_join("Downloads").path_join(caption), FileAccess.WRITE)
-		file.store_string("MarwanOS file layout fixture\n".repeat(48))
+		file.store_string("PC1 file layout fixture\n".repeat(48))
 	for i in 22:
 		var file := FileAccess.open(fixture.path_join("Projects/Project %02d.txt" % i), FileAccess.WRITE)
 		file.store_string("Project notes\n")

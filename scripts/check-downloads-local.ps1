@@ -6,7 +6,7 @@ $godot = if ($GodotBin) { $GodotBin } else { Join-Path $repo 'out/floating-keybo
 if (-not (Test-Path -LiteralPath $godot)) { throw 'Set up the pinned Godot 4.7.1 Windows editor first.' }
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 Copy-Item -LiteralPath (Join-Path $repo 'shell') -Destination $work -Recurse -Force
-$extension = Join-Path $work 'shell/bin/mowser.gdextension'
+$extension = Join-Path $work 'shell/bin/browser-engine.gdextension'
 if (Test-Path -LiteralPath $extension) { Remove-Item -LiteralPath $extension }
 $extensionList = Join-Path $work 'shell/.godot/extension_list.cfg'
 if (Test-Path -LiteralPath $extensionList) { Set-Content -LiteralPath $extensionList -Value '' }
@@ -14,11 +14,11 @@ $env:XDG_DATA_HOME = Join-Path $work 'data'
 $env:XDG_CONFIG_HOME = Join-Path $work 'config'
 $env:XDG_CACHE_HOME = Join-Path $work 'cache'
 $env:XDG_RUNTIME_DIR = Join-Path $work 'runtime'
-$env:MARWANOS_SHELL_STATUS_DIR = Join-Path $work 'status'
-$env:MARWANOS_WINDOWS_HOME = Join-Path $work 'windows'
-$env:MARWANOS_METADATA_HOME = Join-Path $work 'metadata'
-$env:MARWANOS_HISTORY_HOME = Join-Path $work 'history'
-$env:MARWANOS_SHELL_WINDOWED = '1'
+$env:PC1_SHELL_STATUS_DIR = Join-Path $work 'status'
+$env:PC1_WINDOWS_HOME = Join-Path $work 'windows'
+$env:PC1_METADATA_HOME = Join-Path $work 'metadata'
+$env:PC1_HISTORY_HOME = Join-Path $work 'history'
+$env:PC1_SHELL_WINDOWED = '1'
 $project = Join-Path $work 'shell'
 $test = Join-Path $repo 'tests/downloads_shell.gd'
 & $godot --headless --path $project --editor --import --quit *> (Join-Path $work 'import.log')
@@ -37,10 +37,10 @@ $directoryLog = Join-Path $work 'browser-directory.log'
 Get-Content -LiteralPath $directoryLog | Select-Object -Last 6
 if ($LASTEXITCODE -ne 0 -or (Select-String -LiteralPath $directoryLog -Pattern 'SCRIPT ERROR|Parse Error|FAIL:') -or -not (Select-String -LiteralPath $directoryLog -Pattern 'Browser download directory checks: 0 failure')) { throw 'Browser destination regression checks failed.' }
 if ($Capture) {
-    $env:MARWANOS_DOWNLOADS_CAPTURE = Join-Path $work 'downloads.png'
+    $env:PC1_DOWNLOADS_CAPTURE = Join-Path $work 'downloads.png'
     $arguments = @('--path', ('"' + $project + '"'), '--script', ('"' + $test + '"'), '--audio-driver', 'Dummy', '--rendering-method', 'gl_compatibility')
     $process = Start-Process -FilePath $godot -ArgumentList $arguments -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $work 'render.log') -RedirectStandardError (Join-Path $work 'render-errors.log')
     if (-not $process.WaitForExit(60000)) { $process.Kill(); throw 'Downloads render check timed out.' }
     Get-Content -LiteralPath (Join-Path $work 'render-errors.log')
-    if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $env:MARWANOS_DOWNLOADS_CAPTURE)) { throw 'Downloads render check failed.' }
+    if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $env:PC1_DOWNLOADS_CAPTURE)) { throw 'Downloads render check failed.' }
 }

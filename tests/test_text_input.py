@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-SOURCE = Path(__file__).resolve().parents[1] / "os/files/usr/lib/marwanos/text_input.py"
+SOURCE = Path(__file__).resolve().parents[1] / "os/files/usr/lib/pc1/text_input.py"
 SPEC = importlib.util.spec_from_file_location("text_input", SOURCE)
 module = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(module)

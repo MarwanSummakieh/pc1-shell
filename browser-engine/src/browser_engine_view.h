@@ -1,6 +1,6 @@
 #pragma once
 
-// MowserView -- a web page as a Control, with the shell in charge of it.
+// BrowserEngineView -- a web page as a Control, with the shell in charge of it.
 //
 // THE WHOLE POINT OF THIS CLASS IS WHAT IT DOES NOT DO. It navigates, paints
 // and takes input, and it has no opinion about any of the rest: no cursor is
@@ -27,16 +27,16 @@
 #include <godot_cpp/variant/packed_string_array.hpp>
 #include <godot_cpp/variant/rect2.hpp>
 
-#include "mowser_client.h"
+#include "browser_engine_client.h"
 
-namespace mowser {
+namespace browser_engine {
 
-class MowserView : public godot::Control {
-    GDCLASS(MowserView, godot::Control)
+class BrowserEngineView : public godot::Control {
+    GDCLASS(BrowserEngineView, godot::Control)
 
 public:
-    MowserView();
-    ~MowserView() override;
+    BrowserEngineView();
+    ~BrowserEngineView() override;
 
     void _ready() override;
     void _process(double delta) override;
@@ -101,10 +101,10 @@ protected:
 private:
     // The client cannot hold the node directly -- it outlives it during
     // teardown -- so it holds this, and this is cleared before the node dies.
-    // See mowser_client.h.
+    // See browser_engine_client.h.
     class Sink : public ViewSink {
     public:
-        explicit Sink(MowserView *view) : view_(view) {}
+        explicit Sink(BrowserEngineView *view) : view_(view) {}
         void detach() { view_ = nullptr; }
         void sink_view_size(int &width, int &height) override;
         void sink_paint(const void *buffer, int width, int height) override;
@@ -125,7 +125,7 @@ private:
         void sink_popup(const std::string &url) override;
 
     private:
-        MowserView *view_;
+        BrowserEngineView *view_;
     };
 
     // Called by the sink on the shell's main thread with one BGRA frame.
@@ -162,4 +162,4 @@ private:
     godot::String download_directory_;
 };
 
-}  // namespace mowser
+}  // namespace browser_engine

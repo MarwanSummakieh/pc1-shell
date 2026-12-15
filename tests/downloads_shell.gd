@@ -46,7 +46,7 @@ func task(id: String, status: String, received: int = 256000000) -> Dictionary:
 func _run() -> void:
 	await frames()
 	service = root.get_node("Downloads")
-	service._folder = OS.get_environment("MARWANOS_SHELL_STATUS_DIR").path_join("downloads")
+	service._folder = OS.get_environment("PC1_SHELL_STATUS_DIR").path_join("downloads")
 	state([task("linux", "active"), task("tools", "paused")])
 	var home: Control = load("res://src/shell_root.gd").new()
 	root.add_child(home)
@@ -125,9 +125,9 @@ func _run() -> void:
 		await frames()
 		check(screen._list.size.x <= screen.size.x, "queue stays within viewport at %s" % dimensions)
 		check(screen._actions[1].get_global_rect().end.x <= screen.size.x, "toolbar wraps within viewport at %s" % dimensions)
-		if not OS.get_environment("MARWANOS_DOWNLOADS_CAPTURE").is_empty():
+		if not OS.get_environment("PC1_DOWNLOADS_CAPTURE").is_empty():
 			await RenderingServer.frame_post_draw
-			var output := OS.get_environment("MARWANOS_DOWNLOADS_CAPTURE")
+			var output := OS.get_environment("PC1_DOWNLOADS_CAPTURE")
 			var capture := root.get_texture().get_image()
 			capture.save_png(output.get_base_dir().path_join("downloads-%dx%d.png" % [dimensions.x, dimensions.y]))
 			if dimensions == Vector2i(1920, 1080): capture.save_png(output)

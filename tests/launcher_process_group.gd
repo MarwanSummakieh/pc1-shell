@@ -30,7 +30,7 @@ func _run() -> void:
 	await process_frame
 	check(not launcher._owns_process_group(-1), "invalid PID cannot own a group")
 	check(not launcher._owns_process_group(1), "init cannot own a launch group")
-	var folder := OS.get_environment("MARWANOS_LAUNCHER_TEST_HOME")
+	var folder := OS.get_environment("PC1_LAUNCHER_TEST_HOME")
 	check(not folder.is_empty(), "isolated fixture directory supplied")
 	if folder.is_empty():
 		quit(1)

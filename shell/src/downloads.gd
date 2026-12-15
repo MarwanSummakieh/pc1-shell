@@ -13,8 +13,8 @@ var _signature := ""
 var error := ""
 
 func _ready() -> void:
-	var fixture := OS.get_environment("MARWANOS_SHELL_STATUS_DIR")
-	_folder = (fixture if not fixture.is_empty() else OS.get_environment("XDG_RUNTIME_DIR").path_join("marwanos")).path_join("downloads")
+	var fixture := OS.get_environment("PC1_SHELL_STATUS_DIR")
+	_folder = (fixture if not fixture.is_empty() else OS.get_environment("XDG_RUNTIME_DIR").path_join("pc1")).path_join("downloads")
 	var timer := Timer.new()
 	timer.wait_time = 0.5
 	timer.autostart = true

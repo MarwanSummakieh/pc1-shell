@@ -1,5 +1,5 @@
-#include "mowser_extensions.h"
-#include "mowser.h"
+#include "browser_engine_extensions.h"
+#include "browser_engine.h"
 #include "include/cef_id_mappers.h"
 #include "include/cef_keyboard_handler.h"
 #include "include/cef_parser.h"
@@ -14,7 +14,7 @@
 #include <map>
 #include <utility>
 
-namespace mowser {
+namespace browser_engine {
 namespace {
 constexpr const char *kStore = "https://chromewebstore.google.com/category/extensions";
 CefRefPtr<CefBrowser> g_extension_browser;
@@ -52,7 +52,7 @@ public:
         view_ = nullptr;
     }
     CefRect GetInitialBounds(CefRefPtr<CefWindow>) override {
-        const char *compositor = std::getenv("MARWANOS_COMPOSITOR");
+        const char *compositor = std::getenv("PC1_COMPOSITOR");
         // Gamescope must see the overlay property before the window grows.
         return compositor && std::strcmp(compositor, "x11") == 0 ? g_panel_bounds : CefRect(0, 0, 1, 1);
     }

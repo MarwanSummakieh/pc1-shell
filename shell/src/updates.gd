@@ -4,7 +4,7 @@ extends Node
 ## THE UPDATE SEAM.
 ##
 ## The wifi seam's shape, reused deliberately: the shell writes a one-line
-## request file and reads a one-line state file, and marwanos-update owns every
+## request file and reads a one-line state file, and pc1-update owns every
 ## call to bootc. Three verbs -- check, apply, restart -- and no arguments at
 ## all, so nothing crosses the boundary except which of the three was asked for.
 ##
@@ -24,10 +24,10 @@ signal state_changed(state: String, detail: String)
 
 const POLL_SECONDS := 2.0
 
-const STATE_FILE := "/run/marwanos/update.state"
-const REQUEST_FILE := "/run/marwanos/update/request"
+const STATE_FILE := "/run/pc1/update.state"
+const REQUEST_FILE := "/run/pc1/update/request"
 
-const STATUS_DIR_ENV := "MARWANOS_SHELL_STATUS_DIR"
+const STATUS_DIR_ENV := "PC1_SHELL_STATUS_DIR"
 
 var state: String = "unknown"
 var detail: String = ""

@@ -1597,7 +1597,7 @@ func _close_properties() -> void:
 ## Ask for the drive to be unmounted. THE SHELL DOES NOT UNMOUNT: umount(2)
 ## needs root, the shell runs as player, and every other privileged thing this
 ## appliance does goes through a request file that a root service consumes --
-## see media.gd and /usr/lib/marwanos/usbmount. So this writes and waits.
+## see media.gd and /usr/lib/pc1/usbmount. So this writes and waits.
 func _eject_place() -> void:
 	var path := str(_menu_place.get("path", ""))
 	var place_name := str(_menu_place.get("name", ""))

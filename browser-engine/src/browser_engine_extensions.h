@@ -2,7 +2,7 @@
 #include "include/cef_client.h"
 #include <string>
 
-namespace mowser {
+namespace browser_engine {
 // Chrome owns installation, signature verification, permissions, updates and
 // the extension registry. Its side panel shares the OSR pages' profile.
 bool open_extension_window(const std::string &url);

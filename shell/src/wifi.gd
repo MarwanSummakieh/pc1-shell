@@ -11,7 +11,7 @@ extends Node
 ## The fifth amendment records the reversal and its limits.
 ##
 ## THE SHELL STILL DOES NOT TOUCH NETWORKMANAGER. It writes one small file with
-## a verb and at most two arguments; marwanos-wifi owns every nmcli call, every
+## a verb and at most two arguments; pc1-wifi owns every nmcli call, every
 ## profile, and the passphrase's whole lifetime. What crosses the boundary is
 ## data, never a command -- there is no verb that means "run this", and an SSID
 ## from the air is passed by the service as an argv element rather than
@@ -37,13 +37,13 @@ signal networks_changed(networks: Array)
 ## the screen noticing either.
 const POLL_SECONDS := 2.0
 
-const STATE_FILE := "/run/marwanos/wifi.state"
-const NETWORKS_FILE := "/run/marwanos/wifi.networks"
-const REQUEST_FILE := "/run/marwanos/wifi/request"
+const STATE_FILE := "/run/pc1/wifi.state"
+const NETWORKS_FILE := "/run/pc1/wifi.networks"
+const REQUEST_FILE := "/run/pc1/wifi/request"
 
 ## Shared with the other seams so one fixture directory drives every file the
 ## shell reads. Nothing on the appliance sets it.
-const STATUS_DIR_ENV := "MARWANOS_SHELL_STATUS_DIR"
+const STATUS_DIR_ENV := "PC1_SHELL_STATUS_DIR"
 
 var state: String = "unknown"
 var detail: String = ""

@@ -119,7 +119,7 @@ func _run() -> void:
 	check(screen._keyboard == null, "cancelling a name returns to the form")
 	await press("ui_cancel")
 	check(not screen._editing, "Back returns from Add user to the picker")
-	var capture := OS.get_environment("MARWANOS_PROFILES_CAPTURE")
+	var capture := OS.get_environment("PC1_PROFILES_CAPTURE")
 	if not capture.is_empty():
 		await process_frame
 		await RenderingServer.frame_post_draw

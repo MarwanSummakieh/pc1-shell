@@ -1,7 +1,7 @@
 extends Control
 
 ## The shell owns the browser window, start page, tabs, cursor and keyboard.
-## Mowser renders only the web content. L3 switches between native controls and
+## The browser engine renders only the web content. L3 switches between native controls and
 ## the page pointer; Circle leaves controls before navigating page history.
 
 signal closed()
@@ -357,17 +357,17 @@ func _on_script_dialog(request: Dictionary, view: Control) -> void:
 
 ## The engine, or the honest sentence when there is none.
 ##
-## MowserView is a GDExtension class, so a build whose image is missing
-## libmowser.so does not merely fail to browse -- the class does not exist and
+## BrowserEngineView is a GDExtension class, so a build whose image is missing
+## libbrowser_engine.so does not merely fail to browse -- the class does not exist and
 ## naming it is a script error. That is checked rather than assumed: the shell
 ## must still come up on a machine whose browser payload did not land, exactly
 ## as it comes up with no network and no Steam.
 func _build_view() -> Control:
-	if not ClassDB.class_exists("MowserView"):
-		ShellLog.error("MowserView is not registered -- the browser engine is not in this image")
+	if not ClassDB.class_exists("BrowserEngineView"):
+		ShellLog.error("BrowserEngineView is not registered -- the browser engine is not in this image")
 		return _build_engine_missing("the browser is not installed in this image")
 
-	var view: Control = ClassDB.instantiate("MowserView")
+	var view: Control = ClassDB.instantiate("BrowserEngineView")
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_configure_downloads(view)
@@ -1100,7 +1100,7 @@ func _extension_chosen(_purpose: String, id: String) -> void:
 	if id not in ["store", "manage"]: return
 	_set_extension_panel_rect()
 	if not _view.has_method("open_extensions") or not _view.open_extensions(id == "manage"):
-		_show_list("extension_error", "Extensions unavailable", [{"id": "dismiss", "label": "Close", "icon": "close"}], "Update MarwanOS to install extensions from the Chrome Web Store.")
+		_show_list("extension_error", "Extensions unavailable", [{"id": "dismiss", "label": "Close", "icon": "close"}], "Update PC1 to install extensions from the Chrome Web Store.")
 		return
 	_sync_extension_window()
 
@@ -1188,7 +1188,7 @@ func _attach_extension_panel() -> void:
 	if not _view.has_method("get_extension_panel_handle"): return
 	var handle: int = _view.get_extension_panel_handle()
 	if handle <= 0 or handle == _extension_panel_handle: return
-	if DisplayServer.get_name() == "X11" and OS.get_environment("MARWANOS_COMPOSITOR") != "x11":
+	if DisplayServer.get_name() == "X11" and OS.get_environment("PC1_COMPOSITOR") != "x11":
 		var output: Array = []
 		if OS.execute("/usr/bin/timeout", ["1", "xprop", "-id", str(handle), "-f", "GAMESCOPE_EXTERNAL_OVERLAY", "32c", "-set", "GAMESCOPE_EXTERNAL_OVERLAY", "1"], output, true) != 0:
 			_view.extension_command("close")

@@ -165,7 +165,7 @@ class Store:
                             shutil.copyfileobj(incoming, outgoing)
             destination = self.root / package["uid"]
             if destination.exists() or destination.is_symlink():
-                raise ValueError("This package is awaiting removal. Restart MarwanOS before installing it again.")
+                raise ValueError("This package is awaiting removal. Restart PC1 before installing it again.")
             os.replace(staged, destination)
             entry = {key: package[key] for key in ("uid", "name", "version", "permissions")}
             entry["enabled"] = True
