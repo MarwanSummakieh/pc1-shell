@@ -24,7 +24,7 @@ func _run() -> void:
 	controls.append_array([{"id": 39, "kind": "button", "text": "Installer music", "music": true}, {"id": 40, "kind": "button", "text": "< Back"},
 		{"id": 41, "kind": "button", "text": "Install"}, {"id": 42, "kind": "button", "text": "Cancel"}])
 	var file := FileAccess.open(directory.path_join("page.json"), FileAccess.WRITE)
-	file.store_string(JSON.stringify({"title": "Fixture Game — FitGirl Repack", "page": 100,
+	file.store_string(JSON.stringify({"title": "Fixture Game Setup", "page": 100,
 		"host_directory": "/home/player/Games/local-fixture", "controls": controls}))
 	file.close()
 	var wizard: Control = load("res://src/windows_setup_wizard.gd").new()
@@ -36,7 +36,7 @@ func _run() -> void:
 	for dimensions in [Vector2i(1920, 1080), Vector2i(1280, 720)]:
 		root.size = dimensions
 		await create_timer(0.15).timeout
-		check(wizard._body_rows.size() == 10, "all repack options remain available at %s" % str(dimensions))
+		check(wizard._body_rows.size() == 10, "all installer options remain available at %s" % str(dimensions))
 		check(wizard._footer.get_global_rect().end.y <= root.get_visible_rect().end.y, "navigation stays inside the viewport at %s" % str(dimensions))
 		check(wizard._scroll.get_global_rect().end.y < wizard._footer.get_global_rect().position.y, "option scrolling stays above navigation at %s" % str(dimensions))
 		wizard._body_rows[-1].grab_focus()
