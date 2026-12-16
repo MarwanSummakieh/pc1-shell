@@ -38,7 +38,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	var wrapper := folder.path_join("wrapper.sh")
 	var file := FileAccess.open(wrapper, FileAccess.WRITE)
-	# Same shape as Bloodborne: flock -> AppImage wrapper -> game descendant.
+	# Same shape as a wrapped Linux game: flock -> AppImage wrapper -> game descendant.
 	file.store_string("#!/bin/sh\nsh -c 'sleep 120 & echo $! > \"$1/game.pid\"; wait' fixture \"$1\" &\necho $! > \"$1/inner.pid\"\nwait\n")
 	file.close()
 	var unrelated := OS.create_process("/bin/sleep", ["120"])

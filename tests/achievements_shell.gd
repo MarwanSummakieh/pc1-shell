@@ -31,7 +31,7 @@ func _run() -> void:
 		root.add_child(service)
 	var temporary := OS.get_environment("TEMP") if OS.has_feature("windows") else "/tmp"
 	service._folder = temporary.path_join("pc1-achievements-shell-%d" % OS.get_process_id())
-	service.games = {"managed.tekken": {"status": "ready", "provider": "RUNE local", "unlocked_count": 1, "total_count": 2, "message": "", "achievements": [{"id": "ONE", "name": "First step", "description": "Do a thing", "unlocked": true, "unlock_time": 123}, {"id": "TWO", "name": "Next step", "unlocked": false, "progress_current": 2, "progress_max": 10}]}}
+	service.games = {"managed.tekken": {"status": "ready", "provider": "Steam", "unlocked_count": 1, "total_count": 2, "message": "", "achievements": [{"id": "ONE", "name": "First step", "description": "Do a thing", "unlocked": true, "unlock_time": 123}, {"id": "TWO", "name": "Next step", "unlocked": false, "progress_current": 2, "progress_max": 10}]}}
 	var page: Control = load("res://src/achievements_page.gd").new()
 	page.entry = {"id": "managed.tekken", "title": "TEKKEN 8"}
 	root.add_child(page)
