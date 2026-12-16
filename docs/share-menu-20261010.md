@@ -7,8 +7,8 @@ evdev handler, application gate, heartbeat policy and multiplayer snapshots use
 the same rule. Held controls remain suppressed when returning from a menu.
 
 The build uses the currently deployed source archive and preserves the controller
-discovery latency repair, browser panel, user profiles and battery UI. Bloodborne
-was closed with the user's authorization before restarting only the shell and
+discovery latency repair, browser panel, user profiles and battery UI. The running
+game was closed with the user's authorization before restarting only the shell and
 controller broker. This is a persistent local bench update, not a new OS image.
 
 Validation: all 43 Linux controller policy tests pass; the real evdev/uinput
