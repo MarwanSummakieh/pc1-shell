@@ -116,7 +116,7 @@ func _run() -> void:
 	var cancel := {"id": 32, "kind": "button", "text": "Cancel", "enabled": true}
 	page(49, [{"id": 33, "kind": "text", "text": "Select additional tasks"}, ram, directx, back, next, cancel])
 	check(wizard._step.text == "Select additional tasks", "installer page heading stays above its options")
-	check(wizard._body_rows.size() == 2 and wizard._footer_rows.size() == 4, "repack choices stay in the content panel and navigation stays in the footer")
+	check(wizard._body_rows.size() == 2 and wizard._footer_rows.size() == 4, "installer choices stay in the content panel and navigation stays in the footer")
 	wizard._body_rows[0].grab_focus()
 	await press(JOY_BUTTON_A)
 	check(command() == [49, 30, 1, ""], "controller toggles the live RAM limit checkbox")
